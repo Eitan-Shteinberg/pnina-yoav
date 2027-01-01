@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>פנינה ויואב • סיפורי סאמרווינד</title>
+<title>בלי רחוב ובלי מספר · סיפורי סאמרווינד</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
@@ -67,7 +67,8 @@ nav [aria-current]:after{content:"";position:absolute;inset:auto 0 1px;border-bo
 #shelf{grid-template-columns:38% minmax(0,1fr);align-items:center;gap:7%;margin:clamp(35px,5vw,70px) 0}
 .bookpic{width:100%;box-shadow:0 12px 24px -10px #5f392750,0 1px 2px #64382c3b}
 #shelf h1{font-size:clamp(38px,4vw,58px)}
-#shelf p{margin:12px 0 26px;color:var(--muted)}
+#shelf p{margin:12px 0 18px;color:var(--muted)}
+#readBook{margin-bottom:22px}
 .editions{border-bottom:1px solid var(--rule);margin-bottom:17px}
 .editions a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-top:1px solid var(--rule);text-decoration:none}
 .editions strong{font-size:20px;color:var(--ink)}
@@ -75,12 +76,27 @@ nav [aria-current]:after{content:"";position:absolute;inset:auto 0 1px;border-bo
 .editions a>span:last-child{white-space:nowrap;font-size:16px;font-weight:500;text-decoration:underline}
 .note{border-block:1px solid var(--rule);padding:12px 0}
 summary{font-weight:500;min-height:44px;line-height:44px;color:var(--sea)}
-.note p{margin:8px 0;max-width:55em}
+.note p,.note ol{margin:8px 0;max-width:65ch}
+.note ol{padding-inline-start:24px}
+.note li{padding:3px 0}
 .listening{display:grid;grid-template-columns:35% 1fr;gap:6%;align-items:start}
+.artside{scroll-margin-top:16px}
 .artside img{width:100%;aspect-ratio:1.32;object-fit:cover;object-position:center}
 .artside img.wideart{object-fit:contain}
 .artside h2{font-size:34px;margin:18px 0 6px}
-.artside span,.artside p,.storyNo,.small{font-size:16px;color:var(--muted)}
+.artside span,.artside p,.storyNo,.small,.heading .cueHint{font-size:16px;color:var(--muted)}
+.heading .cueHint{max-width:64ch}
+.detailActions,#resume,.trackLinks,.placeLinks{display:flex;align-items:center;gap:0 18px;flex-wrap:wrap}
+.detailActions button,#backToList,#resume button{color:var(--sea);font-weight:500;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#continueStory{display:block;text-align:start}
+#restartStory{font-weight:400}
+#storageNotice:empty,.shareStatus:empty{display:none}
+.shareStatus{font-size:15px;color:var(--sea);padding:6px 0}
+.shareStatus input{display:block;width:100%;font:inherit;padding:7px}
+.connections{font-size:16px;line-height:1.7}
+.connections strong{font-weight:500;margin-inline-end:5px}
+.connections a{display:inline-block;padding:6px 0}
+#backToList{display:none}
 .artside h3{margin:14px 0 4px}
 .seasons,.journeyTabs{display:flex;gap:8px;flex-wrap:wrap}
 .seasons button,.journeyTabs button{padding:8px 19px;color:var(--sea);border:1px solid #89aba0;border-radius:6px;font-weight:500}
@@ -97,14 +113,17 @@ ol{list-style:none}
 .track time,.storyNo,.scrub time{font-variant-numeric:tabular-nums;font-size:15px}
 .track svg{background:var(--sea);color:white;border-radius:50%;width:32px;height:32px;padding:8px}
 .track:hover svg{background:var(--clay)}
-.sourceLine{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;border-bottom:1px solid var(--rule);font-size:15px}
+.sourceLine{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);font-size:15px}
 .sourceLine a,.readlink{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--sea);font-size:16px}
 .dl,.inlineLinks,.files>div{display:flex;align-items:center}
 .dl{gap:7px;min-height:44px;color:var(--sea);font-weight:500}
 .dl svg{width:19px;height:19px;flex-shrink:0}
 .inlineLinks{flex-wrap:wrap;gap:0 20px;margin-top:4px}
 #tracks li{display:flex;align-items:center}
-#tracks li>a{display:flex;align-items:center;min-height:44px;font-size:16px;margin-inline-start:20px}
+#tracks li.previewed{background:var(--wash)}
+.trackLinks{margin-inline-start:16px;font-size:15px}
+.trackLinks a,.placeLinks a{display:inline-flex;align-items:center;min-height:44px}
+.trackLinks a:last-child{font-weight:500}
 .storyDownloads{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .storyDownloads .dl{font-size:15px;justify-content:center;min-width:44px;gap:5px}
 .storyDownloads .dl svg{width:17px;height:17px}
@@ -116,8 +135,9 @@ ol{list-style:none}
 .downloadLayout{display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:8%;align-items:start}
 .downloadLayout h2{font-size:clamp(28px,2.4vw,35px);margin-bottom:20px}
 .bundles p{color:var(--muted);text-wrap:pretty}
+.exclusions{margin-top:10px}
 .bundles .primary{margin:21px 0 10px}
-.bundles .textlink{margin:16px 0}
+.bundles .textlink{margin:16px 0;flex-wrap:wrap;row-gap:1px}
 .familyAccess{border-top:1px solid var(--rule);padding-top:20px;font-size:17px;font-weight:500}
 .familyAccess p{margin-top:7px;font-weight:400}
 [data-bulk] bdi{font-size:15px;white-space:nowrap}
@@ -138,25 +158,38 @@ ol{list-style:none}
 .storyFiles .dl bdi{margin-inline-start:auto}
 .inlineLinks a{display:inline-block;padding:9px 0;min-height:44px;font-weight:500}
 #gallery{grid-template-columns:repeat(3,1fr);gap:34px 25px}
-#gallery button{display:block;text-align:right;color:var(--ink)}
+#gallery h2,.map h2{font:inherit;letter-spacing:normal}
+#gallery button{width:100%;display:block;text-align:right;color:var(--ink)}
 #gallery img{width:100%;aspect-ratio:1;object-fit:cover}
-#gallery h3{margin-top:10px}
+#gallery strong,.map h2{display:block;font-size:21px;line-height:1.3;font-weight:650;margin-top:10px}
 #gallery span{color:var(--muted);font-size:16px}
-#gallery button:hover h3{color:var(--clay);text-decoration:underline}
+#gallery button:hover strong{color:var(--clay);text-decoration:underline}
 .mapset{grid-template-columns:1fr 1fr;gap:27px;margin-bottom:16px}
 .map button{cursor:zoom-in}
-.map h3{margin-top:7px}
+.map h2{margin-top:7px}
 .journeyTabs{margin:35px 0 20px}
 #places{grid-template-columns:1fr 1fr;gap:0 5%}
 .place{display:grid;grid-template-columns:29% 1fr;gap:22px;border-top:1px solid var(--rule);align-items:center;padding:24px 0}
 .place img{width:100%;max-height:155px;object-fit:contain}
-.place h3{margin:2px 0 7px;font:800 28px var(--display)}
+.place h2{margin:2px 0 7px;font:800 28px var(--display)}
 .place p{font-size:16px}
 .place span{color:var(--clay);font-size:15px;font-weight:500}
-#results article{padding:9px 0;display:flex;align-items:center;gap:12px 25px;flex-wrap:wrap}
+.placeLinks{font-size:16px}
+.related{font-size:16px}
+.related summary{line-height:1.4;padding:10px 0}
+.related a{display:block;width:fit-content;padding:8px 0;min-height:40px}
+#results h2{margin:32px 0 14px;font-size:32px}
+#results article{padding:16px 4px;display:flex;align-items:flex-start;gap:12px 25px}
+#results article,.place{scroll-margin-top:16px}
+#results article:focus,.place:focus{background:var(--wash);outline:2px solid var(--sea);outline-offset:3px}
+#currentTitle:focus{outline:none}
 #results article>b{font:800 23px var(--display);color:var(--clay)}
-#results article>span{flex:1;font-weight:500}
-#results a{font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+.voiceBody{flex:1;min-width:0}
+.voiceBody h3{margin:3px 0 0}
+.voiceAction{text-align:left}
+.voiceAction a{display:flex;align-items:center;justify-content:flex-end;min-height:44px;font-weight:500}
+.voiceAction span,.voiceBody span{font-size:15px;color:var(--muted)}
+.voiceAction span{white-space:nowrap}
 .dock{background:#103e43;color:white;position:fixed;bottom:0;left:0;right:0;padding:12px 0 max(12px,env(safe-area-inset-bottom));z-index:3}
 .controls{display:grid;grid-template-columns:1fr auto 1.1fr 44px;gap:20px;align-items:center}
 .transport{gap:4px}
@@ -177,9 +210,36 @@ dialog::backdrop{background:rgba(7,34,40,.83)}
 .dialogtop h2{font-size:29px}
 .dialogtop button{width:44px;flex-shrink:0}
 #enlarged{width:100%;max-height:60dvh;object-fit:contain}
+#pictureBox{position:relative;margin:auto}
+.mapView #pictureBox{width:min(100%,140dvh)}
+.mapView #enlarged{max-height:none}
+#mapPins a{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;background:var(--clay);color:#fff;width:34px;height:34px;display:grid;place-items:center;font-size:16px;line-height:1;font-weight:650;text-decoration:none}
+#mapPins a:hover,#mapPins a:focus-visible{background:var(--deep)}
+#picLinks,#sharePicStatus{display:flex;align-items:center;justify-content:center;gap:0 20px;flex-wrap:wrap;padding-inline:16px}
+#picLinks:not(:empty){padding-bottom:9px}
+#picLinks a{padding-block:8px}
+#sharePicStatus:not(:empty){padding-bottom:12px}
 #caption{font-size:17px;margin:12px 20px;text-align:center}
 .picNav{padding:7px 20px 14px;border-top:1px solid var(--rule)}
 .picNav button{color:var(--sea);font-weight:500;padding:2px 12px}
+.mapView .picNav{justify-content:center}
+#reader{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:#0c303b;color:#fffaf0}
+#reader[open]{display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.readerTop,.readerBar{display:flex;align-items:center;justify-content:center;gap:6px 18px;padding:7px 15px;flex-wrap:wrap}
+#reader button{font-size:16px;padding:2px 12px;gap:5px;border-radius:5px}
+#reader button[aria-pressed=true]{background:var(--paper);color:var(--deep)}
+#reader button:hover:not(:disabled){color:#ffc76f;background:#174959}
+#reader button:focus-visible,#reader a:focus-visible,#reader input:focus-visible{outline-color:#ffce91}
+#bookStage{min-height:0;flex:1;display:flex;overflow:auto;overscroll-behavior:contain;direction:rtl}
+#leaves{display:flex;margin:auto;flex:none}
+.leaf{position:relative;width:var(--leaf,1px);height:var(--leaf,1px);background:var(--paper)}
+.leaf img{width:100%;height:100%;user-select:none}
+.leaf a{position:absolute}
+.leaf a:hover,.leaf a:focus-visible{outline:3px solid var(--clay);outline-offset:-2px}
+.pageProgress{display:grid;justify-items:center;flex:1;max-width:410px;min-width:72px;font-size:15px;font-variant-numeric:tabular-nums}
+#pageRange{width:100%;height:26px;margin:0;accent-color:#fcba6e;cursor:pointer}
+#readerNotice:not(:empty){text-align:center;padding:6px 12px;font-size:15px}
+#readerNotice a{color:#ffe0ae}
 footer{padding:24px 0 33px;margin-top:60px;border-top:1px solid var(--rule);color:var(--muted);font-size:15px;flex-wrap:wrap}
 body:has(#home:not([hidden])) footer{margin-top:0}
 body:has(#home:not([hidden])) .returnHome{display:none}
@@ -196,6 +256,8 @@ footer details p{max-width:55em;margin-bottom:12px}
  .bundles .textlink{margin:7px 0 12px}
  .familyAccess{padding-top:14px}
  .listening{grid-template-columns:33% 1fr;gap:4%}
+ .trackLinks{flex-direction:column;gap:0;margin-inline-start:8px;align-items:flex-start}
+ .trackLinks a{min-height:35px}
  #places{grid-template-columns:1fr}.place{grid-template-columns:155px 1fr}
 }
 @media(max-width:740px){
@@ -230,19 +292,24 @@ footer details p{max-width:55em;margin-bottom:12px}
  .artside{width:100%}
  .seasons{flex-wrap:nowrap}.seasons button{flex:1;font-size:16px;padding:8px}
  .seasonline{margin-top:17px;gap:7px}.seasonline h2{font-size:26px}.seasonline span{font-size:14px}
+ #tracks li{display:block;padding:5px 0}
+ .trackLinks{flex-direction:row;margin-inline-start:30px;font-size:15px;gap:20px}
+ .trackLinks a{min-height:36px}
+ #backToList{display:inline-flex}
+ #storyDetail img{max-height:34dvh;object-fit:contain}
  .track{font-size:16px;gap:6px;grid-template-columns:24px 1fr auto 30px}
  .storyNo,.track time{font-size:13px}
  .track svg{width:29px;height:29px}
- #tracks li>a{font-size:15px;margin-inline-start:9px}
+ .track{min-height:43px;padding-block:4px}
  .storyFiles>div{flex-wrap:wrap;gap:1px 12px;padding:10px 0 2px}
  .storyFiles>div>span{width:100%;font-size:16px;font-weight:500}
  .storyFiles .storyDownloads{width:100%;gap:20px}
  .storyFiles .dl{width:auto;gap:6px}
  .textlink{font-size:16px}
  #gallery{grid-template-columns:1fr 1fr;gap:24px 16px}
- #gallery h3{font-size:17px;margin:6px 0 2px}#gallery span{font-size:14px}
+ #gallery strong{font-size:17px;margin:6px 0 2px}#gallery span{font-size:14px}
  .place{grid-template-columns:26% 1fr;gap:13px;align-items:start;padding:14px 0}
- .place h3{font-size:23px}.place img{margin-top:8px}
+ .place h2{font-size:23px}.place img{margin-top:8px}
  .journeyTabs{margin-top:21px}
  .downloadLayout h2{margin-bottom:12px}
  .bundles{font-size:16px}
@@ -254,8 +321,17 @@ footer details p{max-width:55em;margin-bottom:12px}
  .files>div>bdi{font-size:12px}
  .files .dl{font-size:15px}
  .inlineLinks a{font-size:16px}
- #results article{gap:1px 16px;font-size:16px}
- #results article>a{min-height:40px}
+ #results article{gap:10px;font-size:16px}
+ #results article>b{font-size:19px}
+ #results h3{font-size:18px}
+ #results .related{font-size:15px}
+ .voiceAction span,.voiceBody span{font-size:13px}
+ .voiceAction a{font-size:15px}
+ #mapPins a{width:25px;height:25px;font-size:13px}
+ #picLinks{font-size:15px;gap:0 14px}
+ .readerTop,.readerBar{padding:6px 4px;gap:3px}
+ #reader button{font-size:14px;padding:3px 7px}
+ #reader button svg{width:16px}
  .controls{grid-template-columns:minmax(0,1fr) auto 34px;gap:4px 9px}
  .controls button{width:35px}
  #toggle{width:44px}
@@ -263,7 +339,9 @@ footer details p{max-width:55em;margin-bottom:12px}
  #playing strong{font-size:15px}#playing small{font-size:13px}
  body.listeningOn{padding-bottom:154px}
  .dialogtop{padding:7px 15px}.dialogtop h2{font-size:24px}
- .picNav{font-size:15px;padding:5px 8px;gap:5px}
+ .picNav{font-size:14px;padding:5px 8px;gap:5px}
+ .picNav button{padding:2px 4px;gap:3px}
+ .picNav button svg{width:16px}
  footer{margin-top:40px;gap:7px}
 }
 @media(max-width:390px){.writing .actions{font-size:15px;gap:6px 14px}.seasons button{font-size:15px;padding:6px}.track{font-size:15px}.seasonline{flex-wrap:wrap}}
@@ -283,6 +361,9 @@ footer details p{max-width:55em;margin-bottom:12px}
  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
  <symbol id="next" viewBox="0 0 24 24"><path d="M4 4v16M19 5 8 12l11 7z" stroke="currentColor" fill="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="shareMark" viewBox="0 0 24 24">
+  <g stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 10.5 15 6.6M8 13.5l7 3.9"/></g>
+ </symbol>
 </svg>
 <header class="mast wrap">
  <a class="brand" href="#home" aria-label="בלי רחוב ובלי מספר · דף הבית"><svg aria-hidden="true"><use href="#sail"/></svg>בלי רחוב ובלי מספר</a>
@@ -296,7 +377,7 @@ footer details p{max-width:55em;margin-bottom:12px}
  <div class="letter">
   <div class="writing">
    <h1 tabindex="-1">לפנינה וליואב</h1>
-   <p>מהשיחות על החיים שלכם עם בר ונטע בסאמרווינד נולדו ספר מאויר ו־25 סיפורים לגלילאו ולעדה.</p>
+   <p>מהשיחות על החיים שלכם עם בר ונטע בסאמרווינד נולדו ספר מאויר ו־25 סיפורים לילדים.</p>
    <a class="sourceCredit" href="https://contentx.podbean.com/" target="_blank" rel="noopener noreferrer">מבוסס על <strong>״קולות הימאים״ של דרך הים</strong> <span aria-hidden="true">↗</span></a>
    <div class="actions"><a class="primary" href="#downloads"><svg aria-hidden="true"><use href="#down"/></svg>לכל ההורדות</a><a class="textlink" href="#voices">ל־33 פרקי הפודקאסט</a></div>
   </div>
@@ -306,16 +387,27 @@ footer details p{max-width:55em;margin-bottom:12px}
 <section id="books" class="page" hidden>
  <div id="shelf"></div>
  <details class="note"><summary>איך מדפיסים וכורכים את הספר?</summary>
- <p>בחרו בגרסה להדפסה ולכריכה. הדפיסו בצבע על נייר <bdi>Letter</bdi>, בגודל 100%, בהדפסה דו־צדדית ובהיפוך בצד הארוך. השאירו את עמוד 2 ריק. ליצירת ריבוע גזרו 3.175 ס״מ מלמעלה ומלמטה וכרכו בצד ימין. להדפסה ביתית על נייר <bdi>A4</bdi> בחרו ״התאמה לעמוד״ ואל תגזרו לפי מידות אלה.</p></details>
+ <ol><li>בחרו בגרסה להדפסה ולכריכה. השאירו את עמוד 2 ריק.</li>
+ <li>הדפיסו בצבע על נייר <bdi>Letter</bdi>, בגודל 100%, בהדפסה דו־צדדית ובהיפוך בצד הארוך.</li>
+ <li>ליצירת ריבוע גזרו 3.175 ס״מ מלמעלה ומלמטה וכרכו בצד ימין.</li></ol>
+ <p>להדפסה ביתית על נייר <bdi>A4</bdi> בחרו ״התאמה לעמוד״ ואל תגזרו לפי מידות אלה.</p></details>
 </section>
 <section id="stories" class="page" hidden>
- <div class="heading"><h1 tabindex="-1">סיפורי הילדים</h1><p>25 סיפורים להאזנה ולקריאה בשלוש עונות.</p></div>
+ <div class="heading"><h1 tabindex="-1">סיפורי הילדים</h1>
+ <p>25 סיפורים בשלוש עונות. אלה עיבודים בשני קולות מלאכותיים, לא הקלטות של בני המשפחה.</p>
+ <div id="resume" hidden><button id="continueStory"></button><button id="restartStory">מהתחלה</button></div>
+ <span class="small" id="storageNotice" role="status"></span></div>
  <div class="listening">
-  <aside class="artside">
+  <aside class="artside" id="storyDetail" aria-labelledby="currentTitle">
    <img id="storyArt" src="03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg" alt="">
-   <h2 id="currentTitle"></h2><span id="currentLine"></span>
-   <h3>מהפודקאסט של פנינה ויואב</h3><p>פתחו את הריאיון ועברו לזמן המצוין.</p>
+   <h2 id="currentTitle" tabindex="-1"></h2><span id="currentLine"></span>
+   <div class="detailActions"><button id="playDetail" class="textlink"></button>
+   <button id="shareStory" class="textlink"><svg aria-hidden="true"><use href="#shareMark"/></svg>שיתוף הסיפור</button></div>
+   <div id="shareStoryStatus" class="shareStatus" role="status"></div>
+   <div class="connections" id="storyConnections"></div>
+   <h3>מאחורי הסיפור</h3><p>פתחו את הריאיון המקורי ב־<bdi>Podbean</bdi> ועברו לזמן המצוין.</p>
    <div id="refs"></div>
+   <button id="backToList" class="textlink">חזרה לפרקי העונה</button>
   </aside>
   <div class="listColumn"><div class="seasons" id="seasons" role="group" aria-label="בחירת עונה"></div>
   <div class="seasonline"><h2 id="seasonLabel"></h2><span id="seasonTime"></span></div>
@@ -329,15 +421,16 @@ footer details p{max-width:55em;margin-bottom:12px}
 <section id="journey" class="page" hidden>
  <div class="heading"><h1 tabindex="-1">המסע של סאמרווינד</h1>
  <a class="textlink" target="_blank" rel="noopener" href="04 - המסע שלכם/המסע של סאמרווינד - מפות, שנים וסירות.pdf">מפות וציר זמן להדפסה <bdi>PDF</bdi></a></div>
- <div class="mapset"><div class="map"><button data-map="world"><img src="04 - המסע שלכם/מפת המסע.jpg" alt="הגדלת מפת המסע מאוסטרליה אל הים הקריבי"></button><h3>מאוסטרליה אל הים הקריבי</h3></div>
- <div class="map"><button data-map="carib"><img src="04 - המסע שלכם/מהאי של אנני לפנמה.jpg" alt="הגדלת מפת הים הקריבי"></button><h3>מגוואנחה לסן בלאס</h3></div></div>
- <p class="small">השנים משוערות. המפות להמחשה בלבד, לא לניווט.</p>
+ <div class="mapset"><div class="map"><button data-map="world"><img src="04 - המסע שלכם/מפת המסע.jpg" alt="פתיחת מפת המסע והתחנות מאוסטרליה אל הים הקריבי"></button><h2>מאוסטרליה אל הים הקריבי</h2></div>
+ <div class="map"><button data-map="carib"><img src="04 - המסע שלכם/מהאי של אנני לפנמה.jpg" alt="פתיחת מפת הים הקריבי והסיפורים"></button><h2>מגוואנחה לסן בלאס</h2></div></div>
+ <p class="small">פתחו מפה ובחרו נקודה כדי להגיע לסיפור או לתחנה במסע. השנים משוערות והמפות אינן מיועדות לניווט.</p>
  <div class="journeyTabs" role="group" aria-label="המסע"><button id="years" aria-pressed="true">תחנות בזמן</button><button id="boats" aria-pressed="false">הסירות</button></div>
  <div id="places"></div>
 </section>
 <section id="voices" class="page" hidden>
- <div class="heading"><h1 tabindex="-1">הפודקאסט של פנינה ויואב</h1>
+ <div class="heading"><h1 tabindex="-1">הסיפור שלכם בפודקאסט</h1>
  <p>33 ראיונות למבוגרים מתוך <a href="https://contentx.podbean.com/" target="_blank" rel="noopener noreferrer">״קולות הימאים״ של דרך הים ↗</a></p>
+ <p class="cueHint">לכל פרק בחרנו רגע אחד. הקישור פותח את הפרק המלא ב־<bdi>Podbean</bdi>. עברו בו לזמן המסומן.</p>
  <div class="inlineLinks"><a href="05 - מאחורי הסיפורים/מפתח ההקלטות - מהסיפור אל הריאיון.pdf" target="_blank" rel="noopener">מפתח הסיפורים וזמני ההאזנה <bdi>PDF</bdi></a>
  <a href="https://drive.google.com/drive/folders/1mx6_fMBVCpqI534EOupPehVF3qerJHIL" target="_blank" rel="noopener noreferrer">לתמלילי הפודקאסט (למוזמנים בלבד) ↗</a></div></div>
  <div id="results"></div>
@@ -346,13 +439,14 @@ footer details p{max-width:55em;margin-bottom:12px}
  <div class="heading"><h1 tabindex="-1">הורדות</h1></div>
  <div class="downloadLayout">
   <div class="bundles">
-   <h2>האוסף המלא</h2>
+   <h2>הספר וסיפורי הילדים</h2>
    <p>הספר בשלוש גרסאות, 25 סיפורים בהקלטה ובטקסט, מפות ואיורים.</p>
-   <a class="primary" href="https://github.com/Eitan-Shteinberg/pnina-yoav/archive/refs/tags/v1.6.zip" download data-bulk><svg aria-hidden="true"><use href="#down"/></svg>הורדת האוסף <bdi>ZIP · 299 MB</bdi></a>
+   <p class="small exclusions">לפרקי הפודקאסט <a href="#voices">מאזינים בנפרד</a>. ההקלטות המקוריות והתמלילים אינם כלולים בהורדה.</p>
+   <a class="primary" href="https://github.com/Eitan-Shteinberg/pnina-yoav/archive/refs/tags/v1.7.zip" download data-bulk><svg aria-hidden="true"><use href="#down"/></svg>הורדת האוסף <bdi>ZIP · 310 MB</bdi></a>
    <p class="small">לאחר החילוץ פתחו את <bdi>index.html</bdi> במחשב.</p>
-   <a class="textlink" href="https://github.com/Eitan-Shteinberg/pnina-yoav/releases/download/v1.0/Pnina-Yoav-MP3.zip" download data-bulk><svg aria-hidden="true"><use href="#down"/></svg>רק סיפורי ה־MP3 <bdi>ZIP · 86 MB</bdi></a>
+   <a class="textlink" href="https://github.com/Eitan-Shteinberg/pnina-yoav/releases/download/v1.0/Pnina-Yoav-MP3.zip" download data-bulk><svg aria-hidden="true"><use href="#down"/></svg>25 סיפורי הילדים להאזנה <bdi>MP3 · ZIP · 86 MB</bdi></a>
    <div class="familyAccess"><a href="https://drive.google.com/drive/folders/1mx6_fMBVCpqI534EOupPehVF3qerJHIL" target="_blank" rel="noopener noreferrer">התיקייה המשפחתית ב־Google Drive ↗</a>
-    <p class="small">למוזמנים בלבד. תמלילי הפודקאסט נמצאים בתיקייה ולא בקובץ ההורדה.</p></div>
+    <p class="small">למוזמנים בלבד: תמלילי הפודקאסט, סיפורי הילדים והספר.</p></div>
   </div>
   <div class="individual"><h2>קבצים בודדים</h2><div id="files"></div></div>
  </div>
@@ -376,10 +470,23 @@ footer details p{max-width:55em;margin-bottom:12px}
  <audio id="player" preload="none"></audio>
 </div>
 <dialog id="viewer" aria-labelledby="artName"><div class="dialogtop"><h2 id="artName"></h2><button aria-label="סגירה" data-close><svg><use href="#close"/></svg></button></div>
- <img id="enlarged" src="03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg" alt=""><div id="caption"></div>
- <div class="picNav"><button id="before">הקודם</button><a id="savePic" download>שמירת האיור</a><button id="after">הבא</button></div>
+ <div id="pictureBox"><img id="enlarged" src="03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg" alt=""><div id="mapPins"></div></div>
+ <div id="caption"></div><div id="picLinks" class="connections"></div>
+ <div class="picNav"><button id="before">הקודם</button><button id="sharePic"><svg aria-hidden="true"><use href="#shareMark"/></svg>שיתוף</button><a id="savePic" download>שמירת האיור</a><button id="after">הבא</button></div>
+ <div id="sharePicStatus" class="shareStatus" role="status"></div>
 </dialog>
-<script type="application/json" id="data">{"guide":"05 - מאחורי הסיפורים/מפתח ההקלטות - מהסיפור אל הריאיון.pdf","voyage":"04 - המסע שלכם/המסע של סאמרווינד - מפות, שנים וסירות.pdf","images":{"mexico":"03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg","twin":"03 - גלריית האיורים/02 - שני גופים, בית אחד.jpg","jars":"03 - גלריית האיורים/03 - החיסכון בצנצנות.jpg","packing":"03 - גלריית האיורים/04 - שני תרמילים לארבעה.jpg","australia":"03 - גלריית האיורים/05 - סאמרווינד באגם.jpg","inside":"03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg","birthday":"03 - גלריית האיורים/07 - עוגה על סירה הפוכה.jpg","mirror":"03 - גלריית האיורים/08 - להיפרד בהבזק של מראה.jpg","blankets":"03 - גלריית האיורים/09 - שמיכות לשני אורחים.jpg","islands":"03 - גלריית האיורים/10 - מה מסתתר מתחת לענן.jpg","repair":"03 - גלריית האיורים/11 - מחט אחת ומפרש גדול.jpg","palm":"03 - גלריית האיורים/12 - הדקל שהיה לנדנדה.jpg","sunshine":"03 - גלריית האיורים/13 - האופניים של הים.jpg","pink":"03 - גלריית האיורים/14 - שבע בקרם ורוד.jpg","journal":"03 - גלריית האיורים/15 - תפסנו דג!.jpg","tobago":"03 - גלריית האיורים/16 - הריח של היבשה.jpg","miriam":"03 - גלריית האיורים/17 - נוסעת עם כנפיים.jpg","village":"03 - גלריית האיורים/18 - האי של אנני.jpg","plane":"03 - גלריית האיורים/19 - מסלול אחד, שלושה שימושים.jpg","passage":"03 - גלריית האיורים/20 - בין שני קירות ירוקים.jpg","reunion":"03 - גלריית האיורים/21 - שוב ארבעה.jpg","breakers":"03 - גלריית האיורים/22 - גלים באמצע הים.jpg","couple":"03 - גלריית האיורים/23 - ממשיכים בשניים.jpg","boatyard":"03 - גלריית האיורים/24 - הבית עולה ליבשה.jpg","souvenir":"03 - גלריית האיורים/25 - דג מברונזה וקערה.jpg","artist":"03 - גלריית האיורים/26 - צ׳גוס חוזרת אל הנייר.jpg","dream":"03 - גלריית האיורים/27 - שלוש סירות במפרץ אחד.jpg","welcome":"03 - גלריית האיורים/המפרץ של יואב - איור הפתיחה.jpg","refitZoom":"00 - מתחילים כאן/עיצוב וקרדיטים/refitZoom.jpg","cutaway-crop-0-1200-2048-2048":"00 - מתחילים כאן/עיצוב וקרדיטים/cutaway-crop-0-1200-2048-2048.jpg","family":"00 - מתחילים כאן/עיצוב וקרדיטים/family.jpg","cake":"00 - מתחילים כאן/עיצוב וקרדיטים/cake.jpg","bunk":"00 - מתחילים כאן/עיצוב וקרדיטים/bunk.jpg","world":"04 - המסע שלכם/מפת המסע.jpg","carib":"04 - המסע שלכם/מהאי של אנני לפנמה.jpg"},"gallery":[{"file":"03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg","title":"האוהל ליד הדגים","where":"באחה קליפורניה, מקסיקו","when":"1981–1982"},{"file":"03 - גלריית האיורים/02 - שני גופים, בית אחד.jpg","title":"שני גופים, בית אחד","where":"הקטמרן ששמרתם עליו בירח הדבש","when":"1981–1982"},{"file":"03 - גלריית האיורים/03 - החיסכון בצנצנות.jpg","title":"החיסכון בצנצנות","where":"בגינה בישראל, לפני הנסיעה לאוסטרליה","when":"לפני 1987"},{"file":"03 - גלריית האיורים/04 - שני תרמילים לארבעה.jpg","title":"שני תרמילים לארבעה","where":"מישראל לאוסטרליה","when":"מרץ 1987"},{"file":"03 - גלריית האיורים/05 - סאמרווינד באגם.jpg","title":"סאמרווינד באגם","where":"מצפון לסידני, ביום הנישואים השישי","when":"1987"},{"file":"03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg","title":"ההגה שמתחת לשולחן","where":"בר ונטע מפליגות בדמיון בלי לצאת מהסלון","when":"השנים הראשונות"},{"file":"03 - גלריית האיורים/07 - עוגה על סירה הפוכה.jpg","title":"עוגה על סירה הפוכה","where":"יום ההולדת השישי של בר בפפואה גינאה החדשה","when":"1989"},{"file":"03 - גלריית האיורים/08 - להיפרד בהבזק של מראה.jpg","title":"להיפרד בהבזק של מראה","where":"פרידה מהחוף בפפואה גינאה החדשה","when":"1989"},{"file":"03 - גלריית האיורים/09 - שמיכות לשני אורחים.jpg","title":"שמיכות לשני אורחים","where":"בחזרה לחוף האוסטרלי, בדרך לקוקטאון","when":"לפני החצייה מערבה"},{"file":"03 - גלריית האיורים/10 - מה מסתתר מתחת לענן.jpg","title":"מה מסתתר מתחת לענן?","where":"מדרווין לאיי קוקוס־קילינג","when":"1990"},{"file":"03 - גלריית האיורים/11 - מחט אחת ומפרש גדול.jpg","title":"מחט אחת ומפרש גדול","where":"יואב מגלגל ופנינה תופרת, בדרך מקניה לצ׳גוס","when":"בתחילת שנות התשעים"},{"file":"03 - גלריית האיורים/12 - הדקל שהיה לנדנדה.jpg","title":"הדקל שהיה לנדנדה","where":"בר ונטע באיי צ׳גוס","when":"באוקיינוס ההודי"},{"file":"03 - גלריית האיורים/13 - האופניים של הים.jpg","title":"האופניים של הים","where":"סאנשיין, הסירה הקטנה של האחיות","when":"בשנות הילדות"},{"file":"03 - גלריית האיורים/14 - שבע בקרם ורוד.jpg","title":"שבע בקרם ורוד","where":"יום ההולדת של נטע ליד קו המשווה","when":"בדרך לתאילנד"},{"file":"03 - גלריית האיורים/15 - תפסנו דג!.jpg","title":"תפסנו דג!","where":"פנינה כותבת ביומן, ביום ה־28 לחציית האוקיינוס האטלנטי","when":"אביב 1998"},{"file":"03 - גלריית האיורים/16 - הריח של היבשה.jpg","title":"הריח של היבשה","where":"אחרי ארבעה שבועות בים מגיעים לטובגו","when":"1998"},{"file":"03 - גלריית האיורים/17 - נוסעת עם כנפיים.jpg","title":"נוסעת עם כנפיים","where":"יואב ומרים האנפה, בין קוראסאו להונדורס","when":"לקראת שנת 2000"},{"file":"03 - גלריית האיורים/18 - האי של אנני.jpg","title":"האי של אנני","where":"הבתים על המים בגוואנחה, הונדורס","when":"סביב שנת 2000"},{"file":"03 - גלריית האיורים/19 - מסלול אחד, שלושה שימושים.jpg","title":"מסלול אחד, שלושה שימושים","where":"כדורגל, מרעה ושדה תעופה בגוואנחה","when":"השנים בהונדורס"},{"file":"03 - גלריית האיורים/20 - בין שני קירות ירוקים.jpg","title":"בין שני קירות ירוקים","where":"במעלה ריו דולסה בגואטמלה","when":"סביב 2001"},{"file":"03 - גלריית האיורים/21 - שוב ארבעה.jpg","title":"שוב ארבעה","where":"בר חוזרת לביקור בגוואנחה","when":"בסביבות 2002"},{"file":"03 - גלריית האיורים/22 - גלים באמצע הים.jpg","title":"גלים באמצע הים","where":"לקראת איי סן בלאס שבפנמה","when":"בסביבות 2002"},{"file":"03 - גלריית האיורים/23 - ממשיכים בשניים.jpg","title":"ממשיכים בשניים","where":"פנינה ויואב בדרך מפנמה לקולומביה","when":"אחרי שהבנות גדלו"},{"file":"03 - גלריית האיורים/24 - הבית עולה ליבשה.jpg","title":"הבית עולה ליבשה","where":"סאמרווינד במספנה בקרטחנה, קולומביה","when":"לקראת סוף המסע"},{"file":"03 - גלריית האיורים/25 - דג מברונזה וקערה.jpg","title":"דג מברונזה וקערה","where":"שתי מזכרות שנטע מצאה בקרטחנה","when":"שנים אחר כך"},{"file":"03 - גלריית האיורים/26 - צ׳גוס חוזרת אל הנייר.jpg","title":"צ׳גוס חוזרת אל הנייר","where":"בר מציירת את האיים שהיא זוכרת","when":"שנים אחר כך"},{"file":"03 - גלריית האיורים/27 - שלוש סירות במפרץ אחד.jpg","title":"שלוש סירות במפרץ אחד","where":"כך יואב מדמיין את שלוש המשפחות עוגנות יחד","when":"החלום של יואב"}],"episodes":[{"num":1,"s":1,"j":1,"title":"מי נוהג מתחת לשולחן?","file":"02 - סיפורים להאזנה/01 - מי נוהג מתחת לשולחן.mp3","dur":"02:05","refs":[[31,"08:52","09:34"],[7,"25:15","25:51"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/01 - מי נוהג מתחת לשולחן.txt","audioSize":"2.7 MB","textSize":"2 KB"},{"num":2,"s":1,"j":2,"title":"אפשר בבקשה כוס מים?","file":"02 - סיפורים להאזנה/02 - אפשר בבקשה כוס מים.mp3","dur":"03:06","refs":[[17,"14:39","15:47"],[32,"12:22","13:59"],[31,"19:14","20:35"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/02 - אפשר בבקשה כוס מים.txt","audioSize":"4.0 MB","textSize":"4 KB"},{"num":3,"s":1,"j":3,"title":"לאן נעלמו הטיפות?","file":"02 - סיפורים להאזנה/03 - לאן נעלמו הטיפות.mp3","dur":"02:04","refs":[[6,"12:35","13:08"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/03 - לאן נעלמו הטיפות.txt","audioSize":"2.7 MB","textSize":"2 KB"},{"num":4,"s":1,"j":4,"title":"מה יש בקערה של פנינה?","file":"02 - סיפורים להאזנה/04 - מה יש בקערה של פנינה.mp3","dur":"01:57","refs":[[4,"30:49","32:07"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/04 - מה יש בקערה של פנינה.txt","audioSize":"2.6 MB","textSize":"2 KB"},{"num":5,"s":1,"j":5,"title":"שני אורחים ודף אחד","file":"02 - סיפורים להאזנה/05 - שני אורחים ודף אחד.mp3","dur":"03:27","refs":[[7,"07:09","09:21"],[7,"10:54","12:11"],[7,"14:30","15:05"],[7,"16:30","17:40"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/05 - שני אורחים ודף אחד.txt","audioSize":"4.4 MB","textSize":"4 KB"},{"num":6,"s":1,"j":6,"title":"למי תופרים דבר כל כך גדול?","file":"02 - סיפורים להאזנה/06 - למי תופרים דבר כל כך גדול.mp3","dur":"02:16","refs":[[10,"33:32","35:33"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/06 - למי תופרים דבר כל כך גדול.txt","audioSize":"3.0 MB","textSize":"2 KB"},{"num":7,"s":1,"j":7,"title":"אופניים בלי גלגלים","file":"02 - סיפורים להאזנה/07 - אופניים בלי גלגלים.mp3","dur":"02:19","refs":[[32,"15:46","17:00"],[12,"14:21","16:23"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/07 - אופניים בלי גלגלים.txt","audioSize":"3.0 MB","textSize":"3 KB"},{"num":8,"s":1,"j":8,"title":"מי ישן על כל העולם?","file":"02 - סיפורים להאזנה/08 - מי ישן על כל העולם.mp3","dur":"02:36","refs":[[4,"27:55","29:06"],[16,"37:17","37:57"],[32,"21:45","22:25"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/08 - מי ישן על כל העולם.txt","audioSize":"3.4 MB","textSize":"3 KB"},{"num":9,"s":2,"j":1,"title":"הדגים של יואב יודעים לעוף?","file":"02 - סיפורים להאזנה/09 - הדגים של יואב יודעים לעוף.mp3","dur":"02:41","refs":[[11,"09:17","11:04"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/09 - הדגים של יואב יודעים לעוף.txt","audioSize":"3.5 MB","textSize":"3 KB"},{"num":10,"s":2,"j":2,"title":"שבע בוורוד","file":"02 - סיפורים להאזנה/10 - שבע בוורוד.mp3","dur":"02:00","refs":[[11,"33:32","34:14"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/10 - שבע בוורוד.txt","audioSize":"2.6 MB","textSize":"2 KB"},{"num":11,"s":2,"j":3,"title":"כנפיים לסירה","file":"02 - סיפורים להאזנה/11 - כנפיים לסירה.mp3","dur":"02:07","refs":[[11,"35:25","36:58"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/11 - כנפיים לסירה.txt","audioSize":"2.8 MB","textSize":"2 KB"},{"num":12,"s":2,"j":4,"title":"קטן עליי!","file":"02 - סיפורים להאזנה/12 - קטן עליי!.mp3","dur":"03:02","refs":[[11,"36:58","38:01"],[12,"01:57","03:02"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/12 - קטן עליי!.txt","audioSize":"3.9 MB","textSize":"3 KB"},{"num":13,"s":2,"j":5,"title":"מה יש ברשת?","file":"02 - סיפורים להאזנה/13 - מה יש ברשת.mp3","dur":"02:01","refs":[[13,"07:41","09:01"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/13 - מה יש ברשת.txt","audioSize":"2.6 MB","textSize":"2 KB"},{"num":14,"s":2,"j":6,"title":"כמה דגים תפסנו?","file":"02 - סיפורים להאזנה/14 - כמה דגים תפסנו.mp3","dur":"02:01","refs":[[18,"19:36","21:28"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/14 - כמה דגים תפסנו.txt","audioSize":"2.7 MB","textSize":"2 KB"},{"num":15,"s":2,"j":7,"title":"מי קורא לפנינה?","file":"02 - סיפורים להאזנה/15 - מי קורא לפנינה.mp3","dur":"04:01","refs":[[19,"06:31","10:00"],[18,"39:24","40:05"],[19,"02:08","03:25"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/15 - מי קורא לפנינה.txt","audioSize":"5.1 MB","textSize":"4 KB"},{"num":16,"s":2,"j":8,"title":"אורחת על הסיפון","file":"02 - סיפורים להאזנה/16 - אורחת על הסיפון.mp3","dur":"02:34","refs":[[21,"08:11","11:35"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/16 - אורחת על הסיפון.txt","audioSize":"3.3 MB","textSize":"3 KB"},{"num":17,"s":3,"j":1,"title":"המטוס מגיע!","file":"02 - סיפורים להאזנה/17 - המטוס מגיע!.mp3","dur":"02:32","refs":[[21,"12:52","15:15"],[21,"16:30","17:13"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/17 - המטוס מגיע!.txt","audioSize":"3.3 MB","textSize":"3 KB"},{"num":18,"s":3,"j":2,"title":"שתי הזמנות לפני החג","file":"02 - סיפורים להאזנה/18 - שתי הזמנות לפני החג.mp3","dur":"02:35","refs":[[22,"06:33","08:59"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/18 - שתי הזמנות לפני החג.txt","audioSize":"3.3 MB","textSize":"3 KB"},{"num":19,"s":3,"j":3,"title":"מה טס עם Papa Jack?","file":"02 - סיפורים להאזנה/19 - מה טס עם Papa Jack.mp3","dur":"04:03","refs":[[22,"18:56","20:30"],[22,"24:51","25:24"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/19 - מה טס עם Papa Jack.txt","audioSize":"5.1 MB","textSize":"4 KB"},{"num":20,"s":3,"j":4,"title":"ארבע חביות וסירה אחת","file":"02 - סיפורים להאזנה/20 - ארבע חביות וסירה אחת.mp3","dur":"04:06","refs":[[24,"27:37","28:13"],[24,"29:32","34:50"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/20 - ארבע חביות וסירה אחת.txt","audioSize":"5.2 MB","textSize":"4 KB"},{"num":21,"s":3,"j":5,"title":"מי במטוס הפעם?","file":"02 - סיפורים להאזנה/21 - מי במטוס הפעם.mp3","dur":"02:25","refs":[[25,"30:15","32:00"],[26,"01:47","02:22"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/21 - מי במטוס הפעם.txt","audioSize":"3.1 MB","textSize":"2 KB"},{"num":22,"s":3,"j":6,"title":"איך סירה נכנסת לבריכה?","file":"02 - סיפורים להאזנה/22 - איך סירה נכנסת לבריכה.mp3","dur":"02:29","refs":[[25,"37:38","40:05"],[26,"04:19","04:47"],[26,"08:00","09:12"],[26,"09:12","10:24"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/22 - איך סירה נכנסת לבריכה.txt","audioSize":"3.2 MB","textSize":"3 KB"},{"num":23,"s":3,"j":7,"title":"למה הדלת לא נסגרת?","file":"02 - סיפורים להאזנה/23 - למה הדלת לא נסגרת.mp3","dur":"03:36","refs":[[26,"27:06","29:04"],[27,"14:22","15:05"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/23 - למה הדלת לא נסגרת.txt","audioSize":"4.6 MB","textSize":"4 KB"},{"num":24,"s":3,"j":8,"title":"המשאלה המנוקדת","file":"02 - סיפורים להאזנה/24 - המשאלה המנוקדת.mp3","dur":"03:15","refs":[[11,"33:32","34:14"],[27,"32:43","33:25"],[27,"37:16","40:18"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/24 - המשאלה המנוקדת.txt","audioSize":"4.1 MB","textSize":"4 KB"},{"num":25,"s":3,"j":9,"title":"לאן מפליגה הספה?","file":"02 - סיפורים להאזנה/25 - לאן מפליגה הספה.mp3","dur":"03:14","refs":[[33,"31:18","32:22"],[31,"08:52","10:27"],[22,"06:33","07:12"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/25 - לאן מפליגה הספה.txt","audioSize":"4.1 MB","textSize":"4 KB"}],"seasons":["הבית ששט","בלשים בלב ים","מהאי של אמא עד פנמה"],"times":["19:49","20:26","28:15"],"resources":"00 - מתחילים כאן/עיצוב וקרדיטים","audio":"02 - סיפורים להאזנה","route":[["1981–1982","מאוהל לבית צף","במקסיקו שמרתם על קטמרן של מישהו אחר. בריו דה ז׳ניירו כבר חיפשתם דרך להמשיך לטייל גם כשיהיו לכם ילדים.","01 · 02:50","mexico"],["1987–1988","שני תרמילים לאוסטרליה","בר ונטע הצטרפו למסע. באגם מצפון לסידני קניתם את סאמרווינד 3 ביום הנישואים השישי, והכנתם אותה להפלגה.","02 · 08:14","australia"],["1989","יום הולדת על החול","מן החוף המזרחי של אוסטרליה הפלגתם לפפואה גינאה החדשה. ביום ההולדת השישי של בר, סירה הפוכה שימשה שולחן לעוגה.","06 · 20:00","birthday"],["1990","מערבה אל האיים","אחרי החזרה לאוסטרליה יצאתם מדרווין. עשרים יום עד איי קוקוס־קילינג, ומשם לצ׳גוס ולחוף קניה.","07 · 19:36","islands"],["ראשית שנות התשעים","בחזרה לצ׳גוס","בדרך מקניה נקרע המפרש. יואב גלגל את הבד ופנינה תפרה. בהמשך הגעתם גם לתאילנד, למלזיה, לסינגפור ולהודו.","10 · 33:32","repair"],["1995–1997","מכתב ממדגסקר","מכתב שחיכה לכם בדואר שינה את הכיוון. דרך ים סוף ותעלת סואץ הגעתם לישראל. כאן, בשיפוץ, הוסר התורן האחורי.","16 · 30:53","refitZoom"],["1997–1998","עשרים ושמונה ימים","יצאתם מערבה דרך הים התיכון וגיברלטר. הניסיון הראשון לחצות את האטלנטי הסתיים בחזרה לקנריים. באביב יצאתם שוב, עד טובגו.","18 · 14:57","journal"],["סביב שנת 2000","מגיעה אורחת","בדרך מקוראסאו לגוואנחה שבהונדורס הצטרפה מרים האנפה. על האי שבו גדלה אנני חיכו בתים על עמודים וסירות במקום מכוניות.","21 · 08:11","miriam"],["2000–2001 בקירוב","בין מצוקים בגואטמלה","שטתם במעלה ריו דולסה. אחרי נסיעה לישראל נשארה בר בארץ ללמוד, ואתם חזרתם לסירה עם נטע.","24 · 06:13","passage"],["בסביבות 2002","שוב ארבעה","בר חזרה לביקור בגוואנחה. משם הפלגתם ארבעתכם לאיי סן בלאס שבפנמה, בגונה יאלה, ועגנתם מאחורי השונית.","25 · 30:15","reunion"],["עד 2007","שניים על הסירה","אחרי שהבנות עברו לישראל המשכתם בשניים. בקרטחנה שבקולומביה העליתם את סאמרווינד ליבשה. בהמשך חזרתם לישראל.","28 · 20:18","boatyard"],["שנים אחר כך","מה נשאר מהבית","נטע מצאה דג מברונזה וקערה. בר ציירה את האיים. ויואב סיפר על חלום: שלוש הסירות של המשפחה, יחד במפרץ אחד.","33 · 07:42","dream"]],"boats":[["twin","הקטמרן במקסיקו","שני גופים וסיפון אחד. בירח הדבש התארחתם על הסירה הזאת ושמרתם עליה. סאמרווינד עוד לא הייתה שלכם.","01 · 02:50"],["cutaway-crop-0-1200-2048-2048","סאמרווינד 3","בית עם גוף אחד מפלדה, באורך של פחות מעשרה מטרים. יואב זוכר 9.86 מטר. היו בו מטבח, סלון, מיטות ואפילו בית ספר.","02 · 10:23"],["refitZoom","שני תרנים, ואז אחד","זו אותה סירה לפני השיפוץ ואחריו. בישראל הסרתם את התורן האחורי והוספתם קשת נירוסטה ללוחות השמש.","16 · 30:53"],["sunshine","סאנשיין","הדינגי הקטנה עברה לבר ולנטע. בהתחלה הן חתרו, בהמשך קיבלו מנוע קטן. נטע השוותה אותה לאופניים של ילדי היבשה.","32 · 15:46"],["dream","הסירות של הדור הבא","לימים יצאה כל אחת מהאחיות להפליג עם המשפחה שלה. שלוש הסירות שבאיור הן החלום שסיפר יואב, לא תיעוד של מפגש.","33 · 07:42"]],"interviews":[{"title":"עונה 1 · פרק 1","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-1/"},{"title":"עונה 1 · פרק 2","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-2/"},{"title":"עונה 1 · פרק 3","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-3/"},{"title":"עונה 1 · פרק 4","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-4/"},{"title":"עונה 1 · פרק 5","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-5/"},{"title":"עונה 1 · פרק 6","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-6/"},{"title":"עונה 1 · פרק 7","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-7/"},{"title":"עונה 1 · פרק 8","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-8/"},{"title":"עונה 1 · פרק 9","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-9/"},{"title":"עונה 1 · פרק 10","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-10/"},{"title":"עונה 1 · פרק 11","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-11/"},{"title":"עונה 1 · פרק 12","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-12/"},{"title":"עונה 1 · פרק 13","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-13/"},{"title":"עונה 1 · פרק 14","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-14/"},{"title":"עונה 1 · פרק 15","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-15/"},{"title":"עונה 2 · פרק 1","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-1/"},{"title":"עונה 2 · פרק 2","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-2/"},{"title":"עונה 2 · פרק 3","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-3/"},{"title":"עונה 2 · פרק 4","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-4/"},{"title":"עונה 2 · פרק 5","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-5/"},{"title":"עונה 2 · פרק 6","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-6/"},{"title":"עונה 2 · פרק 7","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-7/"},{"title":"עונה 2 · פרק 8","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-8/"},{"title":"עונה 2 · פרק 9","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-9/"},{"title":"עונה 2 · פרק 10","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-10/"},{"title":"עונה 2 · פרק 11","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-11/"},{"title":"עונה 2 · פרק 12","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-12/"},{"title":"עונה 2 · פרק 13","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-13/"},{"title":"עונה 2 · פרק 14","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-14/"},{"title":"עונה 2 · פרק 15","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-%d7%a9%d7%a0%d7%99%d7%94-%d7%a4%d7%a8%d7%a7-15/"},{"title":"השיחה עם בר","link":"https://contentx.podbean.com/e/%d7%97%d7%95%d7%96%d7%a8%d7%99%d7%9d-%d7%9c%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91%d7%94%d7%a4%d7%a8%d7%a7-%d7%a9%d7%9c/"},{"title":"השיחה עם נטע","link":"https://contentx.podbean.com/e/%d7%97%d7%95%d7%96%d7%a8%d7%99%d7%9d-%d7%9c%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91%d7%94%d7%a4%d7%a8%d7%a7-%d7%a9%d7%9c-1761474269/"},{"title":"שיחת הסיכום","link":"https://contentx.podbean.com/e/%d7%97%d7%95%d7%96%d7%a8%d7%99%d7%9d-%d7%9c%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91%d7%a9%d7%99%d7%97%d7%aa/"}],"book":{"title":"פנינה ויואב והבית ששט","cover":"00 - מתחילים כאן/עיצוב וקרדיטים/book1.jpg","editions":[["01 - הספרים/עמודים בודדים - פנינה ויואב והבית ששט.pdf","עמודים בודדים","67 עמודים · נוח לקריאה בטלפון"],["01 - הספרים/01 - פנינה ויואב והבית ששט.pdf","כפולות לקריאה יחד","שני עמודים זה לצד זה · מתחילים מימין"],["01 - הספרים/להדפסה וכריכה מימין - פנינה ויואב והבית ששט.pdf","להדפסה ולכריכה","68 עמודים · נייר Letter וכריכה מימין"]]},"groups":[{"key":"voices","name":"הפודקאסט","note":"מפתח הראיונות","files":[["05 - מאחורי הסיפורים/מפתח ההקלטות - מהסיפור אל הריאיון.pdf","מפתח הסיפורים וזמני ההאזנה","93 KB"]]},{"key":"stories","name":"סיפורי הילדים","note":"25 הקלטות וטקסטים","files":[["02 - סיפורים להאזנה/כל העונות.m3u8","רשימת השמעה לכל העונות","3 KB"],["02 - סיפורים להאזנה/עטיפות/1 - הבית ששט.jpg","עטיפת עונה 1 - הבית ששט","220 KB"],["02 - סיפורים להאזנה/עטיפות/2 - בלשים בלב ים.jpg","עטיפת עונה 2 - בלשים בלב ים","212 KB"],["02 - סיפורים להאזנה/עטיפות/3 - מהאי של אמא עד פנמה.jpg","עטיפת עונה 3 - מהאי של אמא עד פנמה","226 KB"]]},{"key":"books","name":"הספר","note":"3 גרסאות PDF","files":[["01 - הספרים/עמודים בודדים - פנינה ויואב והבית ששט.pdf","עמודים בודדים","59.7 MB"],["01 - הספרים/01 - פנינה ויואב והבית ששט.pdf","כפולות לקריאה יחד","34.7 MB"],["01 - הספרים/להדפסה וכריכה מימין - פנינה ויואב והבית ששט.pdf","להדפסה ולכריכה","59.7 MB"]]},{"key":"journey","name":"המסע","note":"ציר זמן ושתי מפות","files":[["04 - המסע שלכם/המסע של סאמרווינד - מפות, שנים וסירות.pdf","המסע של סאמרווינד","20.6 MB"],["04 - המסע שלכם/מפת המסע.jpg","מפת המסע","642 KB"],["04 - המסע שלכם/מהאי של אנני לפנמה.jpg","מהאי של אנני לפנמה","544 KB"]]},{"key":"album","name":"איורים","note":"28 איורים","files":[["03 - גלריית האיורים/המפרץ של יואב - איור הפתיחה.jpg","המפרץ של יואב · איור הפתיחה","1.7 MB"],["03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg","האוהל ליד הדגים","1.9 MB"],["03 - גלריית האיורים/02 - שני גופים, בית אחד.jpg","שני גופים, בית אחד","553 KB"],["03 - גלריית האיורים/03 - החיסכון בצנצנות.jpg","החיסכון בצנצנות","695 KB"],["03 - גלריית האיורים/04 - שני תרמילים לארבעה.jpg","שני תרמילים לארבעה","1.9 MB"],["03 - גלריית האיורים/05 - סאמרווינד באגם.jpg","סאמרווינד באגם","1.6 MB"],["03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg","ההגה שמתחת לשולחן","1.2 MB"],["03 - גלריית האיורים/07 - עוגה על סירה הפוכה.jpg","עוגה על סירה הפוכה","2.0 MB"],["03 - גלריית האיורים/08 - להיפרד בהבזק של מראה.jpg","להיפרד בהבזק של מראה","586 KB"],["03 - גלריית האיורים/09 - שמיכות לשני אורחים.jpg","שמיכות לשני אורחים","2.0 MB"],["03 - גלריית האיורים/10 - מה מסתתר מתחת לענן.jpg","מה מסתתר מתחת לענן?","2.0 MB"],["03 - גלריית האיורים/11 - מחט אחת ומפרש גדול.jpg","מחט אחת ומפרש גדול","1.9 MB"],["03 - גלריית האיורים/12 - הדקל שהיה לנדנדה.jpg","הדקל שהיה לנדנדה","588 KB"],["03 - גלריית האיורים/13 - האופניים של הים.jpg","האופניים של הים","2.3 MB"],["03 - גלריית האיורים/14 - שבע בקרם ורוד.jpg","שבע בקרם ורוד","605 KB"],["03 - גלריית האיורים/15 - תפסנו דג!.jpg","תפסנו דג!","618 KB"],["03 - גלריית האיורים/16 - הריח של היבשה.jpg","הריח של היבשה","511 KB"],["03 - גלריית האיורים/17 - נוסעת עם כנפיים.jpg","נוסעת עם כנפיים","1.8 MB"],["03 - גלריית האיורים/18 - האי של אנני.jpg","האי של אנני","614 KB"],["03 - גלריית האיורים/19 - מסלול אחד, שלושה שימושים.jpg","מסלול אחד, שלושה שימושים","1.3 MB"],["03 - גלריית האיורים/20 - בין שני קירות ירוקים.jpg","בין שני קירות ירוקים","666 KB"],["03 - גלריית האיורים/21 - שוב ארבעה.jpg","שוב ארבעה","592 KB"],["03 - גלריית האיורים/22 - גלים באמצע הים.jpg","גלים באמצע הים","2.0 MB"],["03 - גלריית האיורים/23 - ממשיכים בשניים.jpg","ממשיכים בשניים","577 KB"],["03 - גלריית האיורים/24 - הבית עולה ליבשה.jpg","הבית עולה ליבשה","591 KB"],["03 - גלריית האיורים/25 - דג מברונזה וקערה.jpg","דג מברונזה וקערה","675 KB"],["03 - גלריית האיורים/26 - צ׳גוס חוזרת אל הנייר.jpg","צ׳גוס חוזרת אל הנייר","646 KB"],["03 - גלריית האיורים/27 - שלוש סירות במפרץ אחד.jpg","שלוש סירות במפרץ אחד","2.1 MB"]]},{"key":"notes","name":"מדריכים וקרדיטים","note":"5 קובצי טקסט","files":[["00 - מתחילים כאן/עיצוב וקרדיטים/על האוסף.txt","על האוסף","2 KB"],["00 - מתחילים כאן/עיצוב וקרדיטים/קרדיטים לצלילים.txt","קרדיטים לצלילים","3 KB"],["01 - הספרים/הדפסה וקריאה.txt","הדפסה וקריאה","1 KB"],["03 - גלריית האיורים/מפתח האיורים.txt","מפתח האיורים","3 KB"],["איך פותחים.txt","איך פותחים","1 KB"]]}]}</script>
+<dialog id="reader" aria-label="פנינה ויואב והבית ששט · דפדוף בספר">
+ <div class="readerTop"><button id="exitReader" aria-label="סגירת הספר"><svg aria-hidden="true"><use href="#close"/></svg>סגירה</button>
+  <button id="layoutReader" aria-pressed="false">כפולות</button>
+  <button id="zoomReader" aria-pressed="false">הגדלה</button>
+  <button id="expandReader">מסך מלא</button></div>
+ <div id="bookStage"><div id="leaves"></div></div>
+ <div id="readerNotice" role="status"></div>
+ <div class="readerBar"><button id="pageBack" aria-label="העמוד הקודם"><svg class="reverse" aria-hidden="true"><use href="#next"/></svg>הקודם</button>
+  <div class="pageProgress"><span id="pageLabel" aria-live="polite"></span><input type="range" min="1" id="pageRange" aria-label="מעבר לעמוד בספר"></div>
+  <button id="pageNext" aria-label="העמוד הבא">הבא<svg aria-hidden="true"><use href="#next"/></svg></button></div>
+</dialog>
+<script type="application/json" id="data">{"guide":"05 - מאחורי הסיפורים/מפתח ההקלטות - מהסיפור אל הריאיון.pdf","voyage":"04 - המסע שלכם/המסע של סאמרווינד - מפות, שנים וסירות.pdf","images":{"mexico":"03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg","twin":"03 - גלריית האיורים/02 - שני גופים, בית אחד.jpg","jars":"03 - גלריית האיורים/03 - החיסכון בצנצנות.jpg","packing":"03 - גלריית האיורים/04 - שני תרמילים לארבעה.jpg","australia":"03 - גלריית האיורים/05 - סאמרווינד באגם.jpg","inside":"03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg","birthday":"03 - גלריית האיורים/07 - עוגה על סירה הפוכה.jpg","mirror":"03 - גלריית האיורים/08 - להיפרד בהבזק של מראה.jpg","blankets":"03 - גלריית האיורים/09 - שמיכות לשני אורחים.jpg","islands":"03 - גלריית האיורים/10 - מה מסתתר מתחת לענן.jpg","repair":"03 - גלריית האיורים/11 - מחט אחת ומפרש גדול.jpg","palm":"03 - גלריית האיורים/12 - הדקל שהיה לנדנדה.jpg","sunshine":"03 - גלריית האיורים/13 - האופניים של הים.jpg","pink":"03 - גלריית האיורים/14 - שבע בקרם ורוד.jpg","journal":"03 - גלריית האיורים/15 - תפסנו דג!.jpg","tobago":"03 - גלריית האיורים/16 - הריח של היבשה.jpg","miriam":"03 - גלריית האיורים/17 - נוסעת עם כנפיים.jpg","village":"03 - גלריית האיורים/18 - האי של אנני.jpg","plane":"03 - גלריית האיורים/19 - מסלול אחד, שלושה שימושים.jpg","passage":"03 - גלריית האיורים/20 - בין שני קירות ירוקים.jpg","reunion":"03 - גלריית האיורים/21 - שוב ארבעה.jpg","breakers":"03 - גלריית האיורים/22 - גלים באמצע הים.jpg","couple":"03 - גלריית האיורים/23 - ממשיכים בשניים.jpg","boatyard":"03 - גלריית האיורים/24 - הבית עולה ליבשה.jpg","souvenir":"03 - גלריית האיורים/25 - דג מברונזה וקערה.jpg","artist":"03 - גלריית האיורים/26 - צ׳גוס חוזרת אל הנייר.jpg","dream":"03 - גלריית האיורים/27 - שלוש סירות במפרץ אחד.jpg","welcome":"03 - גלריית האיורים/המפרץ של יואב - איור הפתיחה.jpg","refitZoom":"00 - מתחילים כאן/עיצוב וקרדיטים/refitZoom.jpg","cutaway-crop-0-1200-2048-2048":"00 - מתחילים כאן/עיצוב וקרדיטים/cutaway-crop-0-1200-2048-2048.jpg","family":"00 - מתחילים כאן/עיצוב וקרדיטים/family.jpg","cake":"00 - מתחילים כאן/עיצוב וקרדיטים/cake.jpg","bunk":"00 - מתחילים כאן/עיצוב וקרדיטים/bunk.jpg","world":"04 - המסע שלכם/מפת המסע.jpg","carib":"04 - המסע שלכם/מהאי של אנני לפנמה.jpg"},"gallery":[{"file":"03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg","title":"האוהל ליד הדגים","where":"באחה קליפורניה, מקסיקו","when":"1981–1982"},{"file":"03 - גלריית האיורים/02 - שני גופים, בית אחד.jpg","title":"שני גופים, בית אחד","where":"הקטמרן ששמרתם עליו בירח הדבש","when":"1981–1982"},{"file":"03 - גלריית האיורים/03 - החיסכון בצנצנות.jpg","title":"החיסכון בצנצנות","where":"בגינה בישראל, לפני הנסיעה לאוסטרליה","when":"לפני 1987"},{"file":"03 - גלריית האיורים/04 - שני תרמילים לארבעה.jpg","title":"שני תרמילים לארבעה","where":"מישראל לאוסטרליה","when":"מרץ 1987"},{"file":"03 - גלריית האיורים/05 - סאמרווינד באגם.jpg","title":"סאמרווינד באגם","where":"מצפון לסידני, ביום הנישואים השישי","when":"1987"},{"file":"03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg","title":"ההגה שמתחת לשולחן","where":"בר ונטע מפליגות בדמיון בלי לצאת מהסלון","when":"השנים הראשונות","stories":[1,25]},{"file":"03 - גלריית האיורים/07 - עוגה על סירה הפוכה.jpg","title":"עוגה על סירה הפוכה","where":"יום ההולדת השישי של בר בפפואה גינאה החדשה","when":"1989"},{"file":"03 - גלריית האיורים/08 - להיפרד בהבזק של מראה.jpg","title":"להיפרד בהבזק של מראה","where":"פרידה מהחוף בפפואה גינאה החדשה","when":"1989"},{"file":"03 - גלריית האיורים/09 - שמיכות לשני אורחים.jpg","title":"שמיכות לשני אורחים","where":"בחזרה לחוף האוסטרלי, בדרך לקוקטאון","when":"לפני החצייה מערבה","stories":[5]},{"file":"03 - גלריית האיורים/10 - מה מסתתר מתחת לענן.jpg","title":"מה מסתתר מתחת לענן?","where":"מדרווין לאיי קוקוס־קילינג","when":"1990"},{"file":"03 - גלריית האיורים/11 - מחט אחת ומפרש גדול.jpg","title":"מחט אחת ומפרש גדול","where":"יואב מגלגל ופנינה תופרת, בדרך מקניה לצ׳גוס","when":"בתחילת שנות התשעים","stories":[6]},{"file":"03 - גלריית האיורים/12 - הדקל שהיה לנדנדה.jpg","title":"הדקל שהיה לנדנדה","where":"בר ונטע באיי צ׳גוס","when":"באוקיינוס ההודי"},{"file":"03 - גלריית האיורים/13 - האופניים של הים.jpg","title":"האופניים של הים","where":"סאנשיין, הסירה הקטנה של האחיות","when":"בשנות הילדות","stories":[7]},{"file":"03 - גלריית האיורים/14 - שבע בקרם ורוד.jpg","title":"שבע בקרם ורוד","where":"יום ההולדת של נטע ליד קו המשווה","when":"בדרך לתאילנד","stories":[10]},{"file":"03 - גלריית האיורים/15 - תפסנו דג!.jpg","title":"תפסנו דג!","where":"פנינה כותבת ביומן, ביום ה־28 לחציית האוקיינוס האטלנטי","when":"אביב 1998","stories":[14]},{"file":"03 - גלריית האיורים/16 - הריח של היבשה.jpg","title":"הריח של היבשה","where":"אחרי ארבעה שבועות בים מגיעים לטובגו","when":"1998","stories":[15]},{"file":"03 - גלריית האיורים/17 - נוסעת עם כנפיים.jpg","title":"נוסעת עם כנפיים","where":"יואב ומרים האנפה, בין קוראסאו להונדורס","when":"לקראת שנת 2000","stories":[16]},{"file":"03 - גלריית האיורים/18 - האי של אנני.jpg","title":"האי של אנני","where":"הבתים על המים בגוואנחה, הונדורס","when":"סביב שנת 2000","stories":[18,19]},{"file":"03 - גלריית האיורים/19 - מסלול אחד, שלושה שימושים.jpg","title":"מסלול אחד, שלושה שימושים","where":"כדורגל, מרעה ושדה תעופה בגוואנחה","when":"השנים בהונדורס","stories":[17]},{"file":"03 - גלריית האיורים/20 - בין שני קירות ירוקים.jpg","title":"בין שני קירות ירוקים","where":"במעלה ריו דולסה בגואטמלה","when":"סביב 2001","stories":[20]},{"file":"03 - גלריית האיורים/21 - שוב ארבעה.jpg","title":"שוב ארבעה","where":"בר חוזרת לביקור בגוואנחה","when":"בסביבות 2002","stories":[21]},{"file":"03 - גלריית האיורים/22 - גלים באמצע הים.jpg","title":"גלים באמצע הים","where":"לקראת איי סן בלאס שבפנמה","when":"בסביבות 2002","stories":[22,23]},{"file":"03 - גלריית האיורים/23 - ממשיכים בשניים.jpg","title":"ממשיכים בשניים","where":"פנינה ויואב בדרך מפנמה לקולומביה","when":"אחרי שהבנות גדלו"},{"file":"03 - גלריית האיורים/24 - הבית עולה ליבשה.jpg","title":"הבית עולה ליבשה","where":"סאמרווינד במספנה בקרטחנה, קולומביה","when":"לקראת סוף המסע"},{"file":"03 - גלריית האיורים/25 - דג מברונזה וקערה.jpg","title":"דג מברונזה וקערה","where":"שתי מזכרות שנטע מצאה בקרטחנה","when":"שנים אחר כך"},{"file":"03 - גלריית האיורים/26 - צ׳גוס חוזרת אל הנייר.jpg","title":"צ׳גוס חוזרת אל הנייר","where":"בר מציירת את האיים שהיא זוכרת","when":"שנים אחר כך"},{"file":"03 - גלריית האיורים/27 - שלוש סירות במפרץ אחד.jpg","title":"שלוש סירות במפרץ אחד","where":"כך יואב מדמיין את שלוש המשפחות עוגנות יחד","when":"החלום של יואב"}],"episodes":[{"num":1,"s":1,"j":1,"title":"מי נוהג מתחת לשולחן?","file":"02 - סיפורים להאזנה/01 - מי נוהג מתחת לשולחן.mp3","dur":"02:05","refs":[[31,"08:52","09:34"],[7,"25:15","25:51"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/01 - מי נוהג מתחת לשולחן.txt","audioSize":"2.7 MB","textSize":"2 KB"},{"num":2,"s":1,"j":2,"title":"אפשר בבקשה כוס מים?","file":"02 - סיפורים להאזנה/02 - אפשר בבקשה כוס מים.mp3","dur":"03:06","refs":[[17,"14:39","15:47"],[32,"12:22","13:59"],[31,"19:14","20:35"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/02 - אפשר בבקשה כוס מים.txt","audioSize":"4.0 MB","textSize":"4 KB"},{"num":3,"s":1,"j":3,"title":"לאן נעלמו הטיפות?","file":"02 - סיפורים להאזנה/03 - לאן נעלמו הטיפות.mp3","dur":"02:04","refs":[[6,"12:35","13:08"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/03 - לאן נעלמו הטיפות.txt","audioSize":"2.7 MB","textSize":"2 KB"},{"num":4,"s":1,"j":4,"title":"מה יש בקערה של פנינה?","file":"02 - סיפורים להאזנה/04 - מה יש בקערה של פנינה.mp3","dur":"01:57","refs":[[4,"30:49","32:07"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/04 - מה יש בקערה של פנינה.txt","audioSize":"2.6 MB","textSize":"2 KB"},{"num":5,"s":1,"j":5,"title":"שני אורחים ודף אחד","file":"02 - סיפורים להאזנה/05 - שני אורחים ודף אחד.mp3","dur":"03:27","refs":[[7,"07:09","09:21"],[7,"10:54","12:11"],[7,"14:30","15:05"],[7,"16:30","17:40"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/05 - שני אורחים ודף אחד.txt","audioSize":"4.4 MB","textSize":"4 KB"},{"num":6,"s":1,"j":6,"title":"למי תופרים דבר כל כך גדול?","file":"02 - סיפורים להאזנה/06 - למי תופרים דבר כל כך גדול.mp3","dur":"02:16","refs":[[10,"33:32","35:33"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/06 - למי תופרים דבר כל כך גדול.txt","audioSize":"3.0 MB","textSize":"2 KB"},{"num":7,"s":1,"j":7,"title":"אופניים בלי גלגלים","file":"02 - סיפורים להאזנה/07 - אופניים בלי גלגלים.mp3","dur":"02:19","refs":[[32,"15:46","17:00"],[12,"14:21","16:23"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/07 - אופניים בלי גלגלים.txt","audioSize":"3.0 MB","textSize":"3 KB"},{"num":8,"s":1,"j":8,"title":"מי ישן על כל העולם?","file":"02 - סיפורים להאזנה/08 - מי ישן על כל העולם.mp3","dur":"02:36","refs":[[4,"27:55","29:06"],[16,"37:17","37:57"],[32,"21:45","22:25"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/08 - מי ישן על כל העולם.txt","audioSize":"3.4 MB","textSize":"3 KB"},{"num":9,"s":2,"j":1,"title":"הדגים של יואב יודעים לעוף?","file":"02 - סיפורים להאזנה/09 - הדגים של יואב יודעים לעוף.mp3","dur":"02:41","refs":[[11,"09:17","11:04"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/09 - הדגים של יואב יודעים לעוף.txt","audioSize":"3.5 MB","textSize":"3 KB"},{"num":10,"s":2,"j":2,"title":"שבע בוורוד","file":"02 - סיפורים להאזנה/10 - שבע בוורוד.mp3","dur":"02:00","refs":[[11,"33:32","34:14"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/10 - שבע בוורוד.txt","audioSize":"2.6 MB","textSize":"2 KB"},{"num":11,"s":2,"j":3,"title":"כנפיים לסירה","file":"02 - סיפורים להאזנה/11 - כנפיים לסירה.mp3","dur":"02:07","refs":[[11,"35:25","36:58"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/11 - כנפיים לסירה.txt","audioSize":"2.8 MB","textSize":"2 KB"},{"num":12,"s":2,"j":4,"title":"קטן עליי!","file":"02 - סיפורים להאזנה/12 - קטן עליי!.mp3","dur":"03:02","refs":[[11,"36:58","38:01"],[12,"01:57","03:02"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/12 - קטן עליי!.txt","audioSize":"3.9 MB","textSize":"3 KB"},{"num":13,"s":2,"j":5,"title":"מה יש ברשת?","file":"02 - סיפורים להאזנה/13 - מה יש ברשת.mp3","dur":"02:01","refs":[[13,"07:41","09:01"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/13 - מה יש ברשת.txt","audioSize":"2.6 MB","textSize":"2 KB"},{"num":14,"s":2,"j":6,"title":"כמה דגים תפסנו?","file":"02 - סיפורים להאזנה/14 - כמה דגים תפסנו.mp3","dur":"02:01","refs":[[18,"19:36","21:28"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/14 - כמה דגים תפסנו.txt","audioSize":"2.7 MB","textSize":"2 KB"},{"num":15,"s":2,"j":7,"title":"מי קורא לפנינה?","file":"02 - סיפורים להאזנה/15 - מי קורא לפנינה.mp3","dur":"04:01","refs":[[19,"06:31","10:00"],[18,"39:24","40:05"],[19,"02:08","03:25"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/15 - מי קורא לפנינה.txt","audioSize":"5.1 MB","textSize":"4 KB"},{"num":16,"s":2,"j":8,"title":"אורחת על הסיפון","file":"02 - סיפורים להאזנה/16 - אורחת על הסיפון.mp3","dur":"02:34","refs":[[21,"08:11","11:35"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/16 - אורחת על הסיפון.txt","audioSize":"3.3 MB","textSize":"3 KB"},{"num":17,"s":3,"j":1,"title":"המטוס מגיע!","file":"02 - סיפורים להאזנה/17 - המטוס מגיע!.mp3","dur":"02:32","refs":[[21,"12:52","15:15"],[21,"16:30","17:13"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/17 - המטוס מגיע!.txt","audioSize":"3.3 MB","textSize":"3 KB"},{"num":18,"s":3,"j":2,"title":"שתי הזמנות לפני החג","file":"02 - סיפורים להאזנה/18 - שתי הזמנות לפני החג.mp3","dur":"02:35","refs":[[22,"06:33","08:59"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/18 - שתי הזמנות לפני החג.txt","audioSize":"3.3 MB","textSize":"3 KB"},{"num":19,"s":3,"j":3,"title":"מה טס עם Papa Jack?","file":"02 - סיפורים להאזנה/19 - מה טס עם Papa Jack.mp3","dur":"04:03","refs":[[22,"18:56","20:30"],[22,"24:51","25:24"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/19 - מה טס עם Papa Jack.txt","audioSize":"5.1 MB","textSize":"4 KB"},{"num":20,"s":3,"j":4,"title":"ארבע חביות וסירה אחת","file":"02 - סיפורים להאזנה/20 - ארבע חביות וסירה אחת.mp3","dur":"04:06","refs":[[24,"27:37","28:13"],[24,"29:32","34:50"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/20 - ארבע חביות וסירה אחת.txt","audioSize":"5.2 MB","textSize":"4 KB"},{"num":21,"s":3,"j":5,"title":"מי במטוס הפעם?","file":"02 - סיפורים להאזנה/21 - מי במטוס הפעם.mp3","dur":"02:25","refs":[[25,"30:15","32:00"],[26,"01:47","02:22"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/21 - מי במטוס הפעם.txt","audioSize":"3.1 MB","textSize":"2 KB"},{"num":22,"s":3,"j":6,"title":"איך סירה נכנסת לבריכה?","file":"02 - סיפורים להאזנה/22 - איך סירה נכנסת לבריכה.mp3","dur":"02:29","refs":[[25,"37:38","40:05"],[26,"04:19","04:47"],[26,"08:00","09:12"],[26,"09:12","10:24"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/22 - איך סירה נכנסת לבריכה.txt","audioSize":"3.2 MB","textSize":"3 KB"},{"num":23,"s":3,"j":7,"title":"למה הדלת לא נסגרת?","file":"02 - סיפורים להאזנה/23 - למה הדלת לא נסגרת.mp3","dur":"03:36","refs":[[26,"27:06","29:04"],[27,"14:22","15:05"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/23 - למה הדלת לא נסגרת.txt","audioSize":"4.6 MB","textSize":"4 KB"},{"num":24,"s":3,"j":8,"title":"המשאלה המנוקדת","file":"02 - סיפורים להאזנה/24 - המשאלה המנוקדת.mp3","dur":"03:15","refs":[[11,"33:32","34:14"],[27,"32:43","33:25"],[27,"37:16","40:18"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/24 - המשאלה המנוקדת.txt","audioSize":"4.1 MB","textSize":"4 KB"},{"num":25,"s":3,"j":9,"title":"לאן מפליגה הספה?","file":"02 - סיפורים להאזנה/25 - לאן מפליגה הספה.mp3","dur":"03:14","refs":[[33,"31:18","32:22"],[31,"08:52","10:27"],[22,"06:33","07:12"]],"script":"02 - סיפורים להאזנה/הסיפורים הכתובים/25 - לאן מפליגה הספה.txt","audioSize":"4.1 MB","textSize":"4 KB"}],"seasons":["הבית ששט","בלשים בלב ים","מהאי של אמא עד פנמה"],"times":["19:49","20:26","28:15"],"resources":"00 - מתחילים כאן/עיצוב וקרדיטים","audio":"02 - סיפורים להאזנה","route":[["1981–1982","מאוהל לבית צף","במקסיקו שמרתם על קטמרן של מישהו אחר. בריו דה ז׳ניירו כבר חיפשתם דרך להמשיך לטייל גם כשיהיו לכם ילדים.","01 · 02:50","mexico"],["1987–1988","שני תרמילים לאוסטרליה","בר ונטע הצטרפו למסע. באגם מצפון לסידני קניתם את סאמרווינד 3 ביום הנישואים השישי, והכנתם אותה להפלגה.","02 · 08:14","australia"],["1989","יום הולדת על החול","מן החוף המזרחי של אוסטרליה הפלגתם לפפואה גינאה החדשה. ביום ההולדת השישי של בר, סירה הפוכה שימשה שולחן לעוגה.","06 · 20:00","birthday"],["1990","מערבה אל האיים","אחרי החזרה לאוסטרליה יצאתם מדרווין. עשרים יום עד איי קוקוס־קילינג, ומשם לצ׳גוס ולחוף קניה.","07 · 19:36","islands"],["ראשית שנות התשעים","בחזרה לצ׳גוס","בדרך מקניה נקרע המפרש. יואב גלגל את הבד ופנינה תפרה. בהמשך הגעתם גם לתאילנד, למלזיה, לסינגפור ולהודו.","10 · 33:32","repair"],["1995–1997","מכתב ממדגסקר","מכתב שחיכה לכם בדואר שינה את הכיוון. דרך ים סוף ותעלת סואץ הגעתם לישראל. כאן, בשיפוץ, הוסר התורן האחורי.","16 · 30:53","refitZoom"],["1997–1998","עשרים ושמונה ימים","יצאתם מערבה דרך הים התיכון וגיברלטר. הניסיון הראשון לחצות את האטלנטי הסתיים בחזרה לקנריים. באביב יצאתם שוב, עד טובגו.","18 · 14:57","journal"],["סביב שנת 2000","מגיעה אורחת","בדרך מקוראסאו לגוואנחה שבהונדורס הצטרפה מרים האנפה. על האי שבו גדלה אנני חיכו בתים על עמודים וסירות במקום מכוניות.","21 · 08:11","miriam"],["2000–2001 בקירוב","בין מצוקים בגואטמלה","שטתם במעלה ריו דולסה. אחרי נסיעה לישראל נשארה בר בארץ ללמוד, ואתם חזרתם לסירה עם נטע.","24 · 06:13","passage"],["בסביבות 2002","שוב ארבעה","בר חזרה לביקור בגוואנחה. משם הפלגתם ארבעתכם לאיי סן בלאס שבפנמה, בגונה יאלה, ועגנתם מאחורי השונית.","25 · 30:15","reunion"],["עד 2007","שניים על הסירה","אחרי שהבנות עברו לישראל המשכתם בשניים. בקרטחנה שבקולומביה העליתם את סאמרווינד ליבשה. בהמשך חזרתם לישראל.","28 · 20:18","boatyard"],["שנים אחר כך","מה נשאר מהבית","נטע מצאה דג מברונזה וקערה. בר ציירה את האיים. ויואב סיפר על חלום: שלוש הסירות של המשפחה, יחד במפרץ אחד.","33 · 07:42","dream"]],"boats":[["twin","הקטמרן במקסיקו","שני גופים וסיפון אחד. בירח הדבש התארחתם על הסירה הזאת ושמרתם עליה. סאמרווינד עוד לא הייתה שלכם.","01 · 02:50"],["cutaway-crop-0-1200-2048-2048","סאמרווינד 3","בית עם גוף אחד מפלדה, באורך של פחות מעשרה מטרים. יואב זוכר 9.86 מטר. היו בו מטבח, סלון, מיטות ואפילו בית ספר.","02 · 10:23"],["refitZoom","שני תרנים, ואז אחד","זו אותה סירה לפני השיפוץ ואחריו. בישראל הסרתם את התורן האחורי והוספתם קשת נירוסטה ללוחות השמש.","16 · 30:53"],["sunshine","סאנשיין","הדינגי הקטנה עברה לבר ולנטע. בהתחלה הן חתרו, בהמשך קיבלו מנוע קטן. נטע השוותה אותה לאופניים של ילדי היבשה.","32 · 15:46"],["dream","הסירות של הדור הבא","לימים יצאה כל אחת מהאחיות להפליג עם המשפחה שלה. שלוש הסירות שבאיור הן החלום שסיפר יואב, לא תיעוד של מפגש.","33 · 07:42"]],"interviews":[{"title":"עונה 1 · פרק 1","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-1/","topic":"ירח דבש במקסיקו, מאוהל על החוף לקטמרן","cue":"02:50"},{"title":"עונה 1 · פרק 2","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-2/","topic":"מתנה ליום הנישואים: סאמרווינד","cue":"08:14"},{"title":"עונה 1 · פרק 3","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-3/","topic":"קריאת מצוקה בהפלגת הבכורה","cue":"23:31"},{"title":"עונה 1 · פרק 4","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-4/","topic":"מאבקת חלב לעוגת הגבינה של יואב","cue":"31:30"},{"title":"עונה 1 · פרק 5","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-5/","topic":"איך עוברות החדשות מתחת לעץ הקוקוס","cue":"22:04"},{"title":"עונה 1 · פרק 6","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-6/","topic":"יום הולדת לבר על סירה הפוכה","cue":"20:48"},{"title":"עונה 1 · פרק 7","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-7/","topic":"שני אנשים בין הגלים בדרך לקוקטאון","cue":"10:54"},{"title":"עונה 1 · פרק 8","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-8/","topic":"בית ספר בסלון של סאמרווינד","cue":"22:48"},{"title":"עונה 1 · פרק 9","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-9/","topic":"סבא וסבתא יוצאים מהתמונות","cue":"34:45"},{"title":"עונה 1 · פרק 10","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-10/","topic":"בדרך לצ׳גוס נקרע המפרש","cue":"33:32"},{"title":"עונה 1 · פרק 11","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-11/","topic":"יום הולדת שבע לנטע ליד קו המשווה","cue":"33:32"},{"title":"עונה 1 · פרק 12","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-12/","topic":"מנוע קטן לסירה של בר ונטע","cue":"14:21"},{"title":"עונה 1 · פרק 13","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-13/","topic":"דייג עם רשת מלאה פירות מול סרי לנקה","cue":"08:20"},{"title":"עונה 1 · פרק 14","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-14/","topic":"המכתב שחיכה במדגסקר ושינה את המסלול","cue":"27:23"},{"title":"עונה 1 · פרק 15","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a4%d7%a8%d7%a7-15/","topic":"הביתה דרך תעלת סואץ","cue":"38:52"},{"title":"עונה 2 · פרק 1","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-1/","topic":"סאמרווינד חוזרת למים עם תורן אחד","cue":"30:53"},{"title":"עונה 2 · פרק 2","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-2/","topic":"ארוחה חגיגית לבובות בדרך לאיים הקנריים","cue":"14:39"},{"title":"עונה 2 · פרק 3","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-3/","topic":"הדג של היום ה־28 באוקיינוס האטלנטי","cue":"20:17"},{"title":"עונה 2 · פרק 4","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-4/","topic":"מי קרא לפנינה בחוף של טובגו?","cue":"06:54"},{"title":"עונה 2 · פרק 5","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-5/","topic":"מתכונים וסיפורים מהמטבח של הסירה","cue":"24:42"},{"title":"עונה 2 · פרק 6","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-6/","topic":"מרים האנפה מצטרפת בדרך להונדורס","cue":"10:25"},{"title":"עונה 2 · פרק 7","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-7/","topic":"הזמנה לליל הסדר באי גוואנחה","cue":"07:12"},{"title":"עונה 2 · פרק 8","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-8/","topic":"מסע חירום מריו דולסה לגואטמלה סיטי","cue":"33:37"},{"title":"עונה 2 · פרק 9","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-9/","topic":"ארבע חביות מעלות סירה מהמים","cue":"30:41"},{"title":"עונה 2 · פרק 10","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-10/","topic":"בר חוזרת לגוואנחה וכולם שוב יחד","cue":"30:15"},{"title":"עונה 2 · פרק 11","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-11/","topic":"דג אחד לחמש עשרה סירות בסן בלאס","cue":"27:30"},{"title":"עונה 2 · פרק 12","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-12/","topic":"משאלת יום ההולדת של נטע: כריש לווייתני","cue":"37:16"},{"title":"עונה 2 · פרק 13","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-13/","topic":"מפליגים בשניים ומעלים את הבית ליבשה בקרטחנה","cue":"18:59"},{"title":"עונה 2 · פרק 14","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-2-%d7%a4%d7%a8%d7%a7-14/","topic":"באושוויה מתחילים לתכנן הפלגה לאנטארקטיקה","cue":"13:11"},{"title":"עונה 2 · פרק 15","link":"https://contentx.podbean.com/e/%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91-%d7%a2%d7%95%d7%a0%d7%94-%d7%a9%d7%a0%d7%99%d7%94-%d7%a4%d7%a8%d7%a7-15/","topic":"איפה סאמרווינד? הבשורה מהמספנה","cue":"24:56"},{"title":"השיחה עם בר","link":"https://contentx.podbean.com/e/%d7%97%d7%95%d7%96%d7%a8%d7%99%d7%9d-%d7%9c%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91%d7%94%d7%a4%d7%a8%d7%a7-%d7%a9%d7%9c/","topic":"בר זוכרת את ההגה שמתחת לשולחן","cue":"08:52"},{"title":"השיחה עם נטע","link":"https://contentx.podbean.com/e/%d7%97%d7%95%d7%96%d7%a8%d7%99%d7%9d-%d7%9c%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91%d7%94%d7%a4%d7%a8%d7%a7-%d7%a9%d7%9c-1761474269/","topic":"נטע וסאנשיין, הסירה שנתנה לה עצמאות","cue":"15:46"},{"title":"שיחת הסיכום","link":"https://contentx.podbean.com/e/%d7%97%d7%95%d7%96%d7%a8%d7%99%d7%9d-%d7%9c%d7%a4%d7%a0%d7%99%d7%a0%d7%94-%d7%95%d7%99%d7%95%d7%90%d7%91%d7%a9%d7%99%d7%97%d7%aa/","topic":"שיחת סיכום: כשהנכד הפליג על הספה","cue":"31:18"}],"connections":[{"page":3,"stories":[]},{"page":9,"stories":[1,4,8]},{"page":19,"stories":[3]},{"page":23,"stories":[5]},{"page":27,"stories":[6,7,9,10,11,12,13]},{"page":33,"stories":[]},{"page":37,"stories":[2,14,15]},{"page":41,"stories":[16,17,18,19]},{"page":45,"stories":[20]},{"page":49,"stories":[21,22,23,24]},{"page":54,"stories":[]},{"page":58,"stories":[25]}],"book":{"title":"פנינה ויואב והבית ששט","cover":"00 - מתחילים כאן/עיצוב וקרדיטים/book1.jpg","editions":[["01 - הספרים/עמודים בודדים - פנינה ויואב והבית ששט.pdf","עמודים בודדים","67 עמודים · נוח לקריאה בטלפון"],["01 - הספרים/01 - פנינה ויואב והבית ששט.pdf","כפולות לקריאה יחד","שני עמודים זה לצד זה · מתחילים מימין"],["01 - הספרים/להדפסה וכריכה מימין - פנינה ויואב והבית ששט.pdf","להדפסה ולכריכה","68 עמודים · נייר Letter וכריכה מימין"]],"pages":["סיפור אמיתי על משפחה אחת ושני אוקיינוסים פנינה ויואב והבית ששט","לגלילאו ולעדה פנינה ויואב והבית ששט פנינה יואב אלה פנינה ויואב, ההורים של בר ונטע. אמא אנני מכירה אותם כבר המון שנים. היום גם לבר ולנטע יש ילדים משלהן. כשהיו קטנות, הן גרו עם פנינה ויואב בסירה. הסירה שבפנמה היא סירה אחרת. היום נספר על הסירה שבה גדלו. ובדרך נגיע לאי אחד שאמא מכירה טוב במיוחד. איך אפשר לטייל בעולם ובכל זאת לישון במיטה שבבית?","מקסיקו · 1981 מה הריח הזה? כשפנינה ויואב התחתנו, הם יצאו לטיול ארוך. עוד לא היו להם ילדים. עוד לא הייתה להם סירה. היה להם אוהל. את האוהל הקימו בכפר קטן במקסיקו. בבוקר התעוררו באוהל. מה זה הריח הזה? 2","דגים. המון דגים! מכל הכפרים במקסיקו, הם בחרו דווקא בכפר שתולים בו דגים לייבוש בשמש. חודש שלם נשארו שם. פנינה למדה ספרדית ויואב יצא לדוג. בכפר הכירו איש שעמד לנסוע לחופשה. הוא ביקש מהם לשמור לו על הבית. והבית שלו? הוא צף! 3","ממקסיקו לברזיל מהאוהל לסירה האיש גר על סירה. תראו, יש לה שני גופים צרים, זה לצד זה. ביניהם יש רצפה אחת שמחברת אותם. קוראים לה סִיפּוּן. ולסירה כזאת קוראים קָטָמָרָן. פנינה ויואב עברו מהאוהל לקטמרן. כעבור זמן קצר נפרדו מהסירה והמשיכו בטיול. 4","אבל הרעיון נסע איתם הלאה. איך ימשיכו לטייל כשיהיו להם ילדים? אולי גם להם יהיה בית ששט? בריו דה ז׳ניירו שבברזיל כבר חיפשו סירה משלהם. אבל עוד לא היה להם מספיק כסף. כשחזרו לישראל למדו להשיט סירות. את הכסף שחסכו שמרו בצנצנות בגינה! 5","ישראל · מרץ 1987 שני תרמילים וארבעה נוסעים בינתיים נולדו להם שתי בנות. קודם בר ואחר כך נטע. הגיע הזמן לצאת לדרך. ארזו תרמיל אחד להורים ותרמיל אחד לבנות. לקחו גם שמיכה אהובה וכרית אהובה. הפעם עלו למטוס ארבעה. לאן טסו? 6","לאוסטרליה, לחפש את הבית ששט! בר, עם הצמות, הייתה בערך בת שלוש וחצי. נטע, עם השיער הקצר, עוד לא הייתה בת שנתיים. עם פנינה ויואב הן נסעו לאורך החוף. ראו סירה ועוד סירה ועוד סירה. בסוף חזרו לסירה אחת שכבר ראו, באגם מצפון לסידני. 7","אוסטרליה · באגם מתנה ליום הנישואים אוסטרליה מארק, האיש שבנה אותה, הסכים הפעם למחיר שהציעו. פנינה ויואב קנו סירה! ובדיוק באותו יום חגגו שש שנים לחתונה. זוכרים את שני הגופים של הקטמרן? לסירה שלהם היה רק גוף אחד, עשוי ממתכת. מארק עוד לא סיים לבנות אותה. מזל שיואב ידע לְרַתֵּךְ, לחבר חלקי מתכת בחום. לסירה אפילו לא היה שם. 8","סאמרווינד סאמרווינד 2 סאמרווינד 3 מארק רצה לקרוא לה סאמרווינד, ״רוח קיץ״ באנגלית. בילדותו תמיד חיכה יואב לקיץ. ועכשיו, כשיש לו סירה, הוא חיכה גם לרוח! סירה אחת, שלושה שמות לבחירה: סאמרווינד, סאמרווינד שתיים וסאמרווינד שלוש. איזה שם היה פנוי? סאמרווינד 3! בואו ניכנס. 9","בתוך סאמרווינד בית עם מקומות מחבוא חַרְטוֹם הצצה מדומיינת לסירה יַרְכָּתַיִם מלפנים נמצא החַרְטוֹם. מאחור נמצאות היַּרְכָּתַיִם. וביניהם, בפחות מעשרה מטרים, מטבח, סלון ושני חדרי שינה. מצאתם מיטה? בהתחלה רק בחדר האחורי היה אפשר לישון. נטע זוכרת איך היא ובר חלקו מיטה במשך שנים. לכל אחת היה צד משלה, ובאמצע עבר קו דמיוני! מתחת למושב הספה התחבאו חבלים. מתחת לרצפה היו עוד תאים. ומתחת לשולחן? 10","ידית! הגדולים סובבו אותה כדי שהשולחן יישאר בגובה הנכון. בר ונטע התיישבו מתחת לשולחן וסובבו אותה כאילו הייתה הֶגֶה. ימינה, שמאלה… ככה הן השיטו את סאמרווינד בדמיון, בלי לצאת מהסלון. בהגה האמיתי בוחרים לאן לפנות. ומה עוזר לסירה להתקדם? 11","עדיין באגם איך מפליגים עם הרוח? אוסטרליה הרוח! רואים את שני העמודים? אלה תְּרָנִים. אחד גבוה, ומאחוריו אחד נמוך יותר. על התורן מרימים יריעת בד גדולה. זה מִפְרָשׂ. כשהרוח ממלאת את המפרשים, היא עוזרת לסירה להתקדם. עקבו באצבע אחרי החץ שמתחת לסירה. 12","ואם רוצים להישאר באותו מקום? מקפלים את המפרשים ומורידים עוֹגֶן. הוא כבד ויש לו קצה שננעץ בקרקעית. בציור הוא נאחז בחול. עקבו באצבע אחרי השרשרת מהחרטום עד לעוגן. הסירה יכולה להתנדנד על הגלים, אבל השרשרת מחזיקה אותה קרוב לעוגן. 13","חופי אוסטרליה · 1988 האור על החול אוסטרליה כמעט שנה שטו באגם והכינו את סאמרווינד לים. בוקר אחד יצאו לראשונה לים הפתוח, עם מארק ועם חברים. בלילה ירד גשם כבד. היה קשה למצוא את הכניסה לנמל. במכשיר הקשר ביקשו שיכוונו אותם. סאמרווינד גלשה על הגלים ופתאום נעצרה. הסירה נתקעה בחול! מארק קרא לעזרה. מסוק האיר את החוף. 14","שני מחלצים נכנסו למים מהחוף. פנינה העבירה אליהם את הבנות וירדה אחריהן לחוף. עכשיו שלושתן היו יחד, על החול. בינתיים העוגנים שיואב הוריד החזיקו את סאמרווינד במקום. יואב לבש חגורת הצלה ושחה עם חבל אל ספינת החילוץ. כשהתחילו למשוך, החבל נקרע. יואב שחה שוב. הפעם החבל החזיק! כולם נפגשו בנמל. 15","שוב בנמל · אוסטרליה לאן מפליגים עכשיו? אוסטרליה עוד זמן רב רעדה פנינה בכל פעם ששמעה את המנוע. והיא עדיין רצתה להפליג. להפלגה הבאה בחרו דווקא בנמל רחוק יותר. למה? כי היה קל יותר להיכנס אליו. המים בכניסה היו עמוקים. יואב בדק את המפות ובירר מה יהיה מזג האוויר. יחד בחרו מתי לצאת שוב. 16","מנמל לנמל שטו צפונה. ובינתיים בר גדלה. אחרי חמישה ימים בים הפתוח הגיעו לפפואה גינאה החדשה. שם מלאו לבר שש! פנינה הכינה עוגה בלי ביצים והאורחים הגיעו לחוף. היה ים, היה חול, הייתה עוגה. שולחן לא היה. איפה יניחו את העוגה? 17","פפואה גינאה החדשה · 1989 שולחן עם משוטים אוסטרליה על דִינְגִי! זאת סירה קטנה ששטים בה בין הסירה הגדולה לחוף. הפכו אותה על החול, והנה שולחן לעוגה. בערב הגיעו לחוף אבא ובן מהאזור. גם אותם הזמינו לאכול עוגה. 18","ביום אחר באיים, בר ונטע היו האורחות. באחד הבתים התיישבו עם עוד ילדים לצייר. ילדה גדולה מבר ציירה עץ כתום, עם עלים ואפילו שורשים. בר זוכרת כמה התפעלה מהציור הזה. אחרי כחצי שנה באיים הגיע הזמן להיפרד. אנשי הכפרים עמדו על החוף והבהבו להם בשברי מראה. גם בסירה הייתה מראה קטנה. הבהוב בחזרה. שלום! 19","בחזרה באוסטרליה שתי נקודות בין הגלים אוסטרליה המשפחה חזרה לאוסטרליה. בוקר אחד, בדרך לקוקטאון, שמעה פנינה מבעד לרוח קול של אדם. אבל החוף היה רחוק כל כך! פנינה ויואב חיפשו בעיניים. כתם של צבע. שתי נקודות קטנות שנראו כמו ראשים. אנשים במים! 20","פנינה הצביעה. יואב כיוון את הסירה. פעמיים נעלמו הנקודות בין הגלים, ופעמיים מצאה אותן פנינה שוב. סירת הדיג של השניים טבעה. האיש והאישה נאחזו במכל גז שצף במים. יואב הוריד את המעקה האחורי. הוא נפתח לסולם! השניים טיפסו לסיפון ובר ונטע מיהרו להביא שמיכות ובגדים. הפעם סאמרווינד באה לעזור. 21","האוקיינוס ההודי · 1990 איך מוצאים אי קטן? האוקיינוס ההודי אחרי ההצלה המשיכו לאורך החוף עד דַּרְוִין שבצפון אוסטרליה. משם הפליגו מערבה, אל איי קוקוס־קילינג. מכשיר הניווט נעזר בלוויינים. רק מדי פעם הראה להם איפה הם. בשאר הזמן הם חישבו כמה רחוק שטו. בואו נפליג באצבע. מתחילים בנקודה שמתחת לסירה. שעה אחת עד הנקודה שבאמצע. עוד שעה באותה מהירות, עד הנקודה האחרונה! 22","אחרי עשרים יום, לפי החשבון, האיים כבר היו קרובים. ולפי העיניים? ים, ים ועוד ים. רק ענן אפור באופק. רגע, מה מציץ מתחת לענן? צמרות של דקלי קוקוס! באיי קוקוס־קילינג נשארו כמעט חודש. משם הפליגו לאיי צ׳גוס. ולכל מקום לקחו איתם גם את בית הספר. איפה היה בית הספר של בר ונטע? 23","בית הספר בסאמרווינד הכיתה הכי קטנה בעולם? בסלון! מתחת לשולחן שיחקו בר ונטע. וליד אותו שולחן, בשמונה בבוקר, התחיל בית הספר. פנינה עברה מעברית לאנגלית. ״גוּד מוֹרְנִינְג!״ בוקר טוב! בהתחלה למדה רק בר. נטע שיחקה או יצאה עם יואב. בציור נטע כבר הצטרפה לכיתה. עכשיו היו בה שתיים! כשהבנות היו קטנות, כל הפלגה ארוכה הייתה חופשה מבית הספר. 24","פעם הראתה פנינה לבר שני מטבעות אוסטרליים. אחד שווה סֶנְט אחד, והשני שני סנטים. כמה יש כאן ביחד? בר אמרה שניים. פנינה חשבה על שלושה. ושתיהן צדקו! בר ספרה שני מטבעות. פנינה חישבה כמה הם שווים. שלושה סנטים! בבוקר למדו ליד השולחן. אבל בצ׳גוס, לארוחת הערב, כולם יצאו מהסירה. לאן? 25","מקניה בחזרה לאיי צ׳גוס איך רואים רוח? האוקיינוס ההודי לחוף! טוֹק טוֹק טוֹק. פנינה ויואב דפקו על הדופן של סירות אחרות והזמינו את כולם לאכול יחד. יואב דג דגים, והשכנים הביאו אורז, סלט או לחם. אחרי חודשיים וחצי הפליגו לקניה שבאפריקה. כבר אז ידעו שיחזרו לצ׳גוס. בדרך חזרה, קרוב לאיים, כמעט לא נשבה רוח. פנינה הביטה לאחור. מה ראתה מתחת לענן השחור? 26","קצף לבן! שם כבר נשבה רוח חזקה, והיא התקרבה. מלפנים היו שני מפרשים. יואב הספיק להוריד אחד. השני, מפרש ענקי שנקרא גֶּנוֹאָה, נקרע לרוחב. הסירה התנדנדה. פנינה הוציאה מכונת תפירה. יואב הפעיל גנרטור כדי שיהיה חשמל. הוא גלגל את הבד ופנינה תפרה. עוד קצת ועוד קצת. כעבור כמה שעות הניפו שוב את המפרש. 27","שוב באיי צ׳גוס עץ שהוא נדנדה האוקיינוס ההודי עם המפרש המתוקן הגיעו לצ׳גוס. בביקור השני נשארו שם שמונה חודשים! לפעמים שחו יואב והבנות לחוף ובחזרה עוד לפני ארוחת הבוקר. אחר כך למדו ליד השולחן, בר בכיתה ג׳ ונטע בכיתה א׳. אחר הצהריים חיכתה להן בחוף נדנדה. רואים את העץ שנטה מעל המים? זאת הנדנדה! 28","ואם רצו לבקר חברים בסירה אחרת בלי להירטב? הייתה להן דינגי משלהן! פנינה ויואב קנו אותה יחד עם סאמרווינד. כשהביאו עוד דינגי, עברה הראשונה לבנות. הן קראו לה סאנשיין, ״אור שמש״. בר ונטע למדו לחתור ולקשור אותה היטב. לפעמים חתרו לסירה אחרת כדי לשאול ספר. יום אחד אפילו צבעו את סאנשיין בצהוב וכתבו עליה את שמה. 29","מצ׳גוס לתאילנד האופניים של בר ונטע האוקיינוס ההודי בדרך לתאילנד, ליד קו המשווה, חגגה נטע שבע. יואב הכין לה עוגה עם קרם ורוד. והמתנה? מנוע קטן לסאנשיין! חבר קנה אותו בשבילן במלזיה. עכשיו אפשר לשוט גם בלי משוטים. המנוע מחובר מאחור. רואים את המַדְחֵף שלו במים? כשהוא מסתובב, הוא דוחף את המים אחורה וסאנשיין שטה קדימה! נטע סיפרה שסאנשיין הייתה בשבילן כמו אופניים. ככה הגיעו לבד לחוף ולחברים. 30","בסאנשיין שטו עד החוף. בסאמרווינד הפליגו עד הודו. ואחרי הודו הגיעו שוב לאיים מוכרים. מזהים את העץ? זה הדקל שאפשר להתנדנד עליו! זה כבר היה הביקור השלישי שלהם בצ׳גוס. אחרי חמישה חודשים נפרדו מהאיים והפליגו למדגסקר. שם חיכה להם מכתב. 31","מדגסקר · 1995 מכתב משנה כיוון האוקיינוס ההודי איך שולחים מכתב לבית ששט? המשפחה הודיעה מראש איפה תהיה. המכתב חיכה להם בסניף הדואר! אמא של יואב כתבה שאבא שלו, סבא של בר ונטע, חולה. פנינה ויואב רצו להגיע אליו. במקום להפליג דרומה, לדרום אפריקה, פנו צפונה. דרך ים סוף ותעלת סואץ הגיעו לישראל. בפעם הראשונה הביאו איתם לארץ את הבית ששט. 32","לפני השיפוץ אחרי השיפוץ הם קשרו את סאמרווינד למזח ונסעו לבקר את סבא. כמעט שנתיים נשארו בישראל. בינתיים שיפצו את הסירה. הביטו בשני הציורים. מה נעלם? התורן הקצר! כשהרימו עליו מפרש, החרטום פנה אל הרוח יותר ממה שרצו. לכן הסירו אותו. מאחור בנה יואב קשת מתכת בשביל לוחות שמייצרים חשמל מאור השמש. 33","מישראל לאיים הקנריים · 1997 עם תורן אחד ושתי נערות בספטמבר יצאה סאמרווינד מישראל עם תורן אחד ושתי אחיות שכבר היו נערות. שתיהן חיכו בקוצר רוח לחזור לים. המשפחה חצתה את הים התיכון, עברה במצר גיברלטר והגיעה לאיים הקנריים. מעבר לאוקיינוס האטלנטי חיכה להם האי טוֹבָּגוֹ. בדצמבר יצאו לחצות את האוקיינוס. אבל הפעם ההפלגה נמשכה רק חצי יום. מה קרה? 34","ההגה האוטומטי התקלקל. זה מכשיר שעוזר לסירה לשמור על הכיוון גם כשאף אחד לא מסובב את ההגה. הם עוד היו קרובים לאיים הקנריים, אז הסתובבו וחזרו לאיים. באביב יצאו שוב. הפעם עבר יום שלם. ועוד יום. ועוד יום. איך אנחנו יודעים מה קרה בכל יום? 35","האוקיינוס האטלנטי · אביב 1998 היומן הקטנטן של פנינה פנינה כתבה ביומן מה ראו ומה אכלו. ביום השלישי היו שמיים כחולים ורוח טובה. ביום החמישי אכלו שקשוקה וסלט. והיה גם מבחן בספרדית! זוכרים שבהפלגות הארוכות היה חופש? עכשיו הבנות גדלו. לפעמים הן למדו גם בים. 36","בינתיים יואב ניסה לדוג. עבר שבוע. עברו עוד שבועיים. אפילו דג אחד לא נתפס בחוט. ואז, ביום העשרים ושמונה, כתבה פנינה: אז כמה דגים תפסו בחוט הדיג? 37","טובגו · הים הקריבי כמה דגים? הים הקריבי רק אחד! פנינה כל כך שמחה שכתבה את זה ארבע פעמים. אחרי ארבעה שבועות בים התקרבו לטובגו. נטע הריחה פתאום עשן של מדורה, אדמה ועלים. ככה מריחה יבשה! בטובגו נשארו כתשעה חודשים. רק הרבה אחר כך, בהפלגה אחרת, מצא יואב שותפה לדיג. 38","מהאי קוראסאו יצאו להונדורס. פנינה ויואב קיוו ששם ימצאו הבנות חברים בגילן. הפעם הצטרף אליהם חבר בשם גלי. פנינה, יואב, בר, נטע וגלי. חמישה אנשים. יום אחד יצא יואב להוריד מפרש. על החרטום מצא נוסעת שישית. ציפור רטובה ומרוטה, עם רגליים ארוכות ומקור ארוך. זו הייתה אֲנָפָה. הם קראו לה מרים. 39","בדרך להונדורס מרים יוצאת לסיבוב הים הקריבי כשיואב דג בירכתיים, בקצה האחורי של הסירה, מרים דגה איתו. וכשפנינה בישלה, מרים הסתובבה בין הסירים. פעם ביום פרשה כנפיים ויצאה לסיבוב. בינתיים סאמרווינד המשיכה לשוט. ומרים? בכל פעם מצאה אותם מחדש וחזרה לסירה. הם כבר אהבו את מרים ושמחו כשחזרה. אבל הם גם רצו שתמצא יבשה. 40","כעבור כחמישה ימים ראו פנינה ויואב ענן גדול באופק. זוכרים מה הסתתר מתחת לענן באיי קוקוס־קילינג? גם הפעם התקרבו לאי. מרים עפה לסיבוב. ועוד סיבוב. והפעם לא חזרה לסירה. היא המשיכה לעוף לכיוון האי גוואנחה. גם סאמרווינד שטה לשם. רק קצת יותר לאט. 41","גוואנחה · הונדורס האי שאמא מכירה הים הקריבי גלילאו ועדה, הנה האי שאמא מכירה כל כך טוב. כאן, בגוואנחה שבהונדורס, גדלה אמא אנני. כשהגיעו פנינה ויואב לאי, הם ראו בתים שעומדים על עמודים מעל המים. איך מגיעים הביתה כשאין כביש עד הדלת? 42","בסירה! בגוואנחה אפילו לקניות שטו בסירה. גלי נפרד מהמשפחה וטס מהאי במטוס קטן. בר ונטע באמת פגשו כאן נערים ונערות בגילן. המשפחה נשארה באזור כמעט שנה. ובסוף, כשארבעתם המשיכו לגואטמלה, סאמרווינד הפליגה מהים אל תוך נהר. 43","גואטמלה · ריו דולסה איך גדלו האחיות! הים הקריבי באוסטרליה כעבור שנים משני צידי הנהר התרוממו קירות סלע גבוהים. עצים כיסו אותם מלמעלה עד למים. סאמרווינד שטה בין שני קירות ירוקים. פעם, באוסטרליה, ישבו שתי ילדות קטנות מתחת לשולחן בסירה הזאת. כמה הן גדלו! חפשו את בר עם הצמות ואת נטע עם השיער הקצר. מצאתם כל אחת פעמיים? 44","בר בישראל פנינה, יואב ונטע בסירה פעם התפעלה בר מהעץ הכתום שציירה הילדה באיים. עכשיו בר עצמה רצתה ללמוד אמנות. המשפחה השאירה את סאמרווינד בגואטמלה ונסעה לישראל. בר נשארה בארץ ללמוד. פנינה, יואב ונטע חזרו לסירה. עכשיו הם היו שלושה. 45","בחזרה לגוואנחה למי מחכים באי? הים הקריבי השלושה ניסו להפליג לקובה. הרוח הקשתה עליהם, המפרשים נקרעו ושוב התקלקל ההגה האוטומטי. לקובה הם לא הגיעו. הם חזרו לגוואנחה, האי של אמא. שם יואב מצא חוט חשמל פגום. הוא חיבר אותו מחדש וההגה חזר לעבוד. והייתה עוד סיבה לחזור דווקא לגוואנחה. הם חיכו למישהי. 46","בשדה התעופה הקטן שממנו טס גלי היו לפעמים פרות על המסלול. לפני הנחיתה היה צריך להזיז אותן! והנה התקרב לאי מטוס קטן. הוא ירד עוד קצת, ועוד קצת, ונחת. מי ירדה ממנו? 47","גוואנחה · הונדורס שוב יחד הים הקריבי בר! אחרי שנת לימודים אחת בישראל טסה בר להונדורס. ג׳ק, חבר של המשפחה, הטיס אותה מהיבשה לגוואנחה במטוס הקטן שלו. כמה טוב היה לבר להריח שוב את הים ולהרגיש את המלח. פנינה, יואב, בר ונטע. שוב ארבעה! 48","מגוואנחה הפליגו ארבעתם יחד לאיי סן בלאס שבפנמה. כעבור כמה ימי הפלגה ראו משהו משונה. עוד לא רואים חוף, וכבר רואים גלים נשברים! תסתכלו לאן בר מצביעה. רואים את הפס הלבן? על מה נשברים הגלים באמצע הים? 49","סן בלאס · פנמה בריכה בלי קירות הים הקריבי על שׁוּנִית אַלְמֻגִּים! תראו איך היא עולה מקרקעית הים כמעט עד פני המים. הגלים נשברים עליה, ומאחוריה המים שקטים יותר. כשהתקרבו עוד קצת ראו עצי קוקוס וחול לבן. שם הטילו עוגן. הימאים קוראים למקום הזה ״בריכת השחייה״. אין לה קירות. זאת פינה שקטה בים! 50","דג לסושי לוֹקוּס למרק דג לקארי עקבו באצבע אחרי השרשרת שיורדת מהחרטום אל המים. למטה בחול נאחז העוגן. בזמן שעגנו בסן בלאס הייתה לפנינה רשימת קניות מיוחדת. דג לסושי, לוֹקוּס למרק, עוד דג לקארי. ולאן יצא יואב עם רשימת הקניות? לדוג! 51","מפנמה לקולומביה שניים על הסירה הים הקריבי בתום הביקור בפנמה חזרה בר לישראל. כעבור כשנה, כשמלאו לנטע שמונה עשרה, עברה גם היא לישראל. רק כעבור שנים הבינה בר שההפלגה לפנמה הייתה ההפלגה האחרונה של ארבעתם יחד בסאמרווינד. פנינה ויואב המשיכו להפליג בשניים. כעבור כמה שנים הגיע הזמן להוציא את סאמרווינד מהמים כדי לתקן אותה. 52","בקרטחנה שבקולומביה העלו את סאמרווינד ליבשה, למִסְפָּנָה. זה מקום שמתקנים בו סירות. פנינה ויואב השאירו אותה שם ויצאו לטייל עם תרמיל, כמו פעם. כבר היו להם כרטיסים לחזור לסירה. אבל המשפחה הייתה זקוקה להם בישראל. הם חזרו לארץ. סאמרווינד נשארה במספנה. 53","קרטחנה · שנים אחר כך בחזרה למספנה הים הקריבי עברו שנים. סאמרווינד החלידה. לבסוף פירקו אותה והשתמשו בברזל שלה מחדש. סאמרווינד כבר לא הייתה במספנה. יום אחד הגיעה לשם סירה אחרת. על הסירה הזאת הייתה נטע! הילדה שחתרה בסאנשיין כבר הייתה אמא בעצמה. היא ומשפחתה באו להוציא את הסירה שלהם מהמים. נטע שאלה את העובדים אם הם זוכרים את פנינה ויואב. 54","הם זכרו! כעבור זמן דיברה נטע עם איש שהכיר את הוריה. הוא סיפר שלפני שפירקו את סאמרווינד הוציאו ממנה כמה חפצים. הוא זכר אפילו דג אחד. הוא הציע לנטע לקחת הביתה מה שימצאו. נטע ואחת העובדות עלו למחסן וחיפשו בארגזים. מצפנים, עוד מצפנים… והנה הדג! אבל איך נשאר דג כל כך הרבה שנים מחוץ למים? 55","מזכרות מסאמרווינד דג שלא צריך מים זה לא היה דג שדגו בים. זה היה דג עשוי בְּרוֹנְזָה, סוג של מתכת. נטע מצאה גם קערה קטנה. הדג והקערה היו פעם בסאמרווינד, בבית שבו נטע גדלה. את כל הבית ששט היא כבר לא יכלה לקחת איתה. אבל את שתי המזכרות הקטנות האלה היא לקחה הביתה. 56","גם לבר יש דרך לזכור את הבית ששט. היא מציירת מקומות מהילדות שלה. בר אהבה במיוחד את איי צ׳גוס. שלוש פעמים ביקרה שם המשפחה. וכשבר גדלה, היא ציירה את האיים. תסתכלו על הדקל בציור. אפשר כמעט להתנדנד עליו! כמה מהציורים של בר תלויים בבית של פנינה ויואב. 57","בר ונטע והילדים שלהן עוד בתים ששטים בר נטע ומה עוד לקחו איתן בר ונטע מהבית ששט? את הרעיון של פנינה ויואב, עוד מהימים שבהם ישנו באוהל. עכשיו לבר ולנטע יש ילדים משלהן. ומה עשו שתי האחיות? כל אחת מהן יצאה להפליג עם המשפחה שלה, בסירה משלה. וככה גם הילדים שלהן יכלו לטייל בעולם ולישון במיטה שבבית. 58","וליואב יש חלום. במפרץ שקט עוגנת סירה אחת שלו ושל פנינה. לידה סירה של בר והמשפחה שלה. ולידן עוד סירה, של נטע והמשפחה שלה. שלושה בתים ששטים. כולם במפרץ אחד. 59","מפת המסע מהצד הזה של העולם לצד השני גלילאו ועדה, בואו נחפש את איי סן בלאס. בסיפור שלכם הסירה אחרת, אבל האיים הם אותם איים! אוסטרליה קוקוס־קילינג צ׳גוס קניה ישראל אפריקה הודו האוקיינוס האטלנטי האוקיינוס ההודי פנמה הניחו אצבע על אוסטרליה, בצד ימין. חפשו את צ׳גוס, באמצע האוקיינוס ההודי. כמה קווים נפגשים שם! עכשיו מצאו את ישראל. משם הפליגו מערבה וחצו את האוקיינוס האטלנטי עד לים הקריבי. הקו מחבר תחנות נבחרות במסע. זו מפת סיפור, לא מפה לניווט. 60","מבט מקרוב מהאי של אמא לאיים בפנמה למעלה משמאל נמצאת גוואנחה, האי שבו גדלה אמא. עקבו באצבע אחרי הקו שיורד ממנה עד לעיגול מול חופי פנמה. הנה איי סן בלאס! גוואנחה הונדורס טובגו קוראסאו סן בלאס פנמה הים הקריבי האיים הם חלק מגוּנָה יָאלָה, אזור שבני הגוּנָה מנהלים בעצמם. מוֹלָה היא תמונה שתופרים שם משכבות של בד צבעוני. גוזרים צורות בשכבה העליונה ומגלים את הצבע שמתחתיה. אילו צבעים מציצים באיור של הדג? בקשו מפנינה ומיואב להראות לכם על המפה איפה עגנו בסן בלאס. 61","עוד סיפור אחד מה תרצו לשאול? לפנינה וליואב, לבר ולנטע יש עוד המון סיפורים. אפשר להתחיל בשאלה אחת קטנה. פנינה, איך הצלחת לתפור כשהסירה התנדנדה? יואב, מי דג יותר טוב, אתה או מרים? בר, איך זה לחגוג יום הולדת עם שולחן שיש לו משוטים? נטע, לאן הכי אהבת לשוט בסאנשיין? ואת השאלה הבאה שמרנו לאמא. אמא, אם היינו עכשיו בגוואנחה, לאן היית לוקחת אותנו קודם? 62","זיכרון של נטע ספר האורחים הירוק נטע מצאה במספנה את הדג ואת הקערה. אבל היה עוד דבר שהייתה שמחה למצוא: ספר ירוק כהה עם פינות חומות. כשבאו אורחים לסירה, הם כתבו בספר את הכתובת שלהם. ככה ידעה המשפחה לאן לשלוח מכתבים וגלויות. ובין הכתובות? ציורים, ברכות וסיפורים שהשאירו האורחים. יש סיפור אחד שלא כתוב בספר הירוק. הסיפור על הביקור של גלילאו ועדה בפנמה. מה תספרו על הביקור שלכם? 63","מאחורי הסיפור פנינה ויואב מספרים בר פנינה יואב נטע פנינה ויואב הקליטו בביתם בהרצליה את הסיפור על סאמרווינד, הסירה הקטנה שהייתה לבית של משפחה שלמה. אפשר לשמוע אותם בסדרה ״20 שנה בדרך״ בפודקאסט ״קולות הימאים״ של דרך הים. בפרקי ההמשך גם בר ונטע מספרות איך זה לגדול על סירה. תודה לפנינה וליואב, לבר ולנטע, על הסיפורים. 64","קולות הימאים · דרך הים רוצים לשמוע אותם מספרים? בחרו יחד תמונה וסרקו את הקוד שבאותה שורה. בקובץ אפשר ללחוץ על השורה כולה. ייפתח הפרק המלא. דלגו לזמן ההתחלה ועצרו בזמן הסיום. הסיפור והפרק התחלה סיום לסריקה בר וההגה שמתחת לשולחן עמ׳ 11 חוזרים לפנינה ויואב – הפרק של בר 09:02 09:19 17 שניות למה סאנשיין מזכירה לנטע אופניים? עמ׳ 29–30 חוזרים לפנינה ויואב – הפרק של נטע 15:46 17:00 דקה ו־14 שניות פנינה קוראת מהיומן: ״תפסנו דג!״ עמ׳ 37–38 פנינה ויואב – עונה 2, פרק 3 20:17 20:52 35 שניות מרים האנפה בדרך לגוואנחה עמ׳ 39–42 פנינה ויואב – עונה 2, פרק 6 08:11 11:35 3 דקות ו־24 שניות יואב יוצא לדוג עם רשימת קניות עמ׳ 51 פנינה ויואב – עונה 2, פרק 11 06:19 06:52 33 שניות נטע נזכרת בספר האורחים הירוק עמ׳ 63 חוזרים לפנינה ויואב – הפרק של נטע 27:04 28:36 דקה ו־32 שניות להורים: אלה שיחות למבוגרים. מומלץ להאזין לקטע מראש. הזמנים משוערים.","איך אפשר לטייל בעולם ובכל זאת לישון במיטה שבבית? פנינה ויואב לקחו איתם את הבית."],"cues":[{"page":66,"interview":30,"label":"בר וההגה שמתחת לשולחן. חוזרים לפנינה ויואב – הפרק של בר. פתיחת הפרק המלא. התחלה 09:02, סיום 09:19.","bounds":[6.189,22.644,86.668,11.475]},{"page":66,"interview":31,"label":"למה סאנשיין מזכירה לנטע אופניים?. חוזרים לפנינה ויואב – הפרק של נטע. פתיחת הפרק המלא. התחלה 15:46, סיום 17:00.","bounds":[6.189,34.245,86.668,11.475]},{"page":66,"interview":17,"label":"פנינה קוראת מהיומן: ״תפסנו דג!״. פנינה ויואב – עונה 2, פרק 3. פתיחת הפרק המלא. התחלה 20:17, סיום 20:52.","bounds":[6.189,45.846,86.668,11.475]},{"page":66,"interview":20,"label":"מרים האנפה בדרך לגוואנחה. פנינה ויואב – עונה 2, פרק 6. פתיחת הפרק המלא. התחלה 08:11, סיום 11:35.","bounds":[6.189,57.447,86.668,11.475]},{"page":66,"interview":25,"label":"יואב יוצא לדוג עם רשימת קניות. פנינה ויואב – עונה 2, פרק 11. פתיחת הפרק המלא. התחלה 06:19, סיום 06:52.","bounds":[6.189,69.049,86.668,11.475]},{"page":66,"interview":31,"label":"נטע נזכרת בספר האורחים הירוק. חוזרים לפנינה ויואב – הפרק של נטע. פתיחת הפרק המלא. התחלה 27:04, סיום 28:36.","bounds":[6.189,80.65,86.668,11.475]}]},"groups":[{"key":"voices","name":"מפתח הפודקאסט","note":"זמני האזנה · PDF","files":[["05 - מאחורי הסיפורים/מפתח ההקלטות - מהסיפור אל הריאיון.pdf","מפתח הסיפורים וזמני ההאזנה","93 KB"]]},{"key":"stories","name":"סיפורי הילדים","note":"25 הקלטות וטקסטים","files":[["02 - סיפורים להאזנה/כל העונות.m3u8","רשימת השמעה לכל העונות","3 KB"],["02 - סיפורים להאזנה/עטיפות/1 - הבית ששט.jpg","עטיפת עונה 1 - הבית ששט","220 KB"],["02 - סיפורים להאזנה/עטיפות/2 - בלשים בלב ים.jpg","עטיפת עונה 2 - בלשים בלב ים","212 KB"],["02 - סיפורים להאזנה/עטיפות/3 - מהאי של אמא עד פנמה.jpg","עטיפת עונה 3 - מהאי של אמא עד פנמה","226 KB"]]},{"key":"books","name":"הספר","note":"3 גרסאות PDF","files":[["01 - הספרים/עמודים בודדים - פנינה ויואב והבית ששט.pdf","עמודים בודדים","59.7 MB"],["01 - הספרים/01 - פנינה ויואב והבית ששט.pdf","כפולות לקריאה יחד","34.7 MB"],["01 - הספרים/להדפסה וכריכה מימין - פנינה ויואב והבית ששט.pdf","להדפסה ולכריכה","59.7 MB"]]},{"key":"journey","name":"המסע","note":"ציר זמן ושתי מפות","files":[["04 - המסע שלכם/המסע של סאמרווינד - מפות, שנים וסירות.pdf","המסע של סאמרווינד","20.6 MB"],["04 - המסע שלכם/מפת המסע.jpg","מפת המסע","642 KB"],["04 - המסע שלכם/מהאי של אנני לפנמה.jpg","מהאי של אנני לפנמה","544 KB"]]},{"key":"album","name":"איורים","note":"27 איורים ואיור הפתיחה","files":[["03 - גלריית האיורים/המפרץ של יואב - איור הפתיחה.jpg","המפרץ של יואב · איור הפתיחה","1.7 MB"],["03 - גלריית האיורים/01 - האוהל ליד הדגים.jpg","האוהל ליד הדגים","1.9 MB"],["03 - גלריית האיורים/02 - שני גופים, בית אחד.jpg","שני גופים, בית אחד","553 KB"],["03 - גלריית האיורים/03 - החיסכון בצנצנות.jpg","החיסכון בצנצנות","695 KB"],["03 - גלריית האיורים/04 - שני תרמילים לארבעה.jpg","שני תרמילים לארבעה","1.9 MB"],["03 - גלריית האיורים/05 - סאמרווינד באגם.jpg","סאמרווינד באגם","1.6 MB"],["03 - גלריית האיורים/06 - ההגה שמתחת לשולחן.jpg","ההגה שמתחת לשולחן","1.2 MB"],["03 - גלריית האיורים/07 - עוגה על סירה הפוכה.jpg","עוגה על סירה הפוכה","2.0 MB"],["03 - גלריית האיורים/08 - להיפרד בהבזק של מראה.jpg","להיפרד בהבזק של מראה","586 KB"],["03 - גלריית האיורים/09 - שמיכות לשני אורחים.jpg","שמיכות לשני אורחים","2.0 MB"],["03 - גלריית האיורים/10 - מה מסתתר מתחת לענן.jpg","מה מסתתר מתחת לענן?","2.0 MB"],["03 - גלריית האיורים/11 - מחט אחת ומפרש גדול.jpg","מחט אחת ומפרש גדול","1.9 MB"],["03 - גלריית האיורים/12 - הדקל שהיה לנדנדה.jpg","הדקל שהיה לנדנדה","588 KB"],["03 - גלריית האיורים/13 - האופניים של הים.jpg","האופניים של הים","2.3 MB"],["03 - גלריית האיורים/14 - שבע בקרם ורוד.jpg","שבע בקרם ורוד","605 KB"],["03 - גלריית האיורים/15 - תפסנו דג!.jpg","תפסנו דג!","618 KB"],["03 - גלריית האיורים/16 - הריח של היבשה.jpg","הריח של היבשה","511 KB"],["03 - גלריית האיורים/17 - נוסעת עם כנפיים.jpg","נוסעת עם כנפיים","1.8 MB"],["03 - גלריית האיורים/18 - האי של אנני.jpg","האי של אנני","614 KB"],["03 - גלריית האיורים/19 - מסלול אחד, שלושה שימושים.jpg","מסלול אחד, שלושה שימושים","1.3 MB"],["03 - גלריית האיורים/20 - בין שני קירות ירוקים.jpg","בין שני קירות ירוקים","666 KB"],["03 - גלריית האיורים/21 - שוב ארבעה.jpg","שוב ארבעה","592 KB"],["03 - גלריית האיורים/22 - גלים באמצע הים.jpg","גלים באמצע הים","2.0 MB"],["03 - גלריית האיורים/23 - ממשיכים בשניים.jpg","ממשיכים בשניים","577 KB"],["03 - גלריית האיורים/24 - הבית עולה ליבשה.jpg","הבית עולה ליבשה","591 KB"],["03 - גלריית האיורים/25 - דג מברונזה וקערה.jpg","דג מברונזה וקערה","675 KB"],["03 - גלריית האיורים/26 - צ׳גוס חוזרת אל הנייר.jpg","צ׳גוס חוזרת אל הנייר","646 KB"],["03 - גלריית האיורים/27 - שלוש סירות במפרץ אחד.jpg","שלוש סירות במפרץ אחד","2.1 MB"]]},{"key":"notes","name":"מדריכים וקרדיטים","note":"5 קובצי טקסט","files":[["00 - מתחילים כאן/עיצוב וקרדיטים/על האוסף.txt","על האוסף","2 KB"],["00 - מתחילים כאן/עיצוב וקרדיטים/קרדיטים לצלילים.txt","קרדיטים לצלילים","3 KB"],["01 - הספרים/הדפסה וקריאה.txt","הדפסה וקריאה","1 KB"],["03 - גלריית האיורים/מפתח האיורים.txt","מפתח האיורים","3 KB"],["איך פותחים.txt","איך פותחים","1 KB"]]}]}</script>
 <script>'use strict';
 const el=id=>document.getElementById(id);
 const data=JSON.parse(el('data').textContent);
@@ -398,11 +505,12 @@ function storyDownloads(q){
   const format=(label,size)=>`${label}<bdi dir="ltr">${esc(size)}</bdi>`;
   return `<div class="storyDownloads">${download(q.file,q.title+' · MP3',format('MP3',q.audioSize))}${download(q.script,q.title+' · טקסט',format('טקסט',q.textSize))}</div>`;
 }
-let selected=0,season=1,picture=0;
+let selected=0,season=1,picture=0,featured=episodes[0];
 const artKeys=['inside','bunk','islands','cake','blankets','repair','sunshine','dream','islands','pink','australia','palm','tobago','journal','family','miriam','plane','village','passage','cutaway-crop-0-1200-2048-2048','reunion','breakers','couple','islands','family'];
 el('shelf').innerHTML=`<img class="bookpic" src="${esc(book.cover)}" alt="כריכת ${esc(book.title)}">
   <div><h1 tabindex="-1">${esc(book.title)}</h1>
-  <p>מסע המשפחה ממקסיקו ועד פנמה. בחרו גרסה לעיון בספר.</p>
+  <p>מסע המשפחה ממקסיקו ועד פנמה.</p>
+  <button class="primary" id="readBook">דפדוף בספר</button>
   <div class="editions">${book.editions.map(([file,label,note])=>openLink(file,
     `<span><strong>${esc(label)}</strong><small>${esc(note)}</small></span><span>פתיחת PDF ↗</span>`)).join('')}</div>
   <a class="textlink" href="#downloads/books">${icon('down')}להורדת הספר</a></div>`;
@@ -410,6 +518,7 @@ function showPage(scroll){
   const [page,section]=location.hash.slice(1).split('/');
   const name=contents.includes(page)?page:'home';
   if(viewer.open)viewer.close();
+  if(el('reader').open)el('reader').close();
   for(const k of contents){
     el(k).hidden=k!==name;
     const link=document.querySelector(`.mast [href="#${k}"]`);
@@ -424,23 +533,85 @@ function showPage(scroll){
       return;
     }
   }
+  const n=/^[1-9]\d*$/.test(section)?Number(section):0;
+  if(name==='stories' && episodes[n-1]){
+    const q=episodes[n-1];
+    chooseSeason(q.s,q);
+    return focusStory();
+  }
+  if(name==='album' && gallery[n-1])return showPic(n-1);
+  if(name==='journey' && data.route[n-1]){
+    places(false);
+    return visit(el('places').children[n-1]);
+  }
+  if(name==='voices' && interviews[n-1])return visit(el(`voice-${n}`));
+  if(name==='books' && n && n<=book.pages.length)return openReader(n);
   if(scroll){
     document.querySelector(`#${name} h1`).focus({preventScroll:true});
     window.scrollTo(0,0);
   }
 }
+function visit(target,container=target){
+  target.focus({preventScroll:true});
+  container.scrollIntoView({block:'start'});
+}
+function focusStory(){
+  if(matchMedia('(max-width:740px)').matches)return visit(el('currentTitle'),el('storyDetail'));
+  el('currentTitle').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function storyLink(n){return `<a href="#stories/${n}">${title(episodes[n-1].title)}</a>`}
+function linkRow(label,links){
+  return links.length?`<div><strong>${label}</strong> ${links.join(' · ')}</div>`:'';
+}
+function sceneIndex(key){return gallery.findIndex(g=>g.file===images[key])}
+function sceneLink(i){return `<a href="#album/${i+1}">${esc(gallery[i].title)}</a>`}
+function stopLink(i){return `<a href="#journey/${i+1}">${esc(data.route[i][1])}</a>`}
+async function shareItem(hash,label,status){
+  const url='https://eitan-shteinberg.github.io/pnina-yoav/#'+hash;
+  status.replaceChildren();
+  if(navigator.share){
+    try{
+      await navigator.share({title:label,url});
+      return;
+    }catch(error){
+      if(error.name==='AbortError')return;
+      if(!(error instanceof DOMException))throw error;
+    }
+  }
+  if(navigator.clipboard?.writeText){
+    try{
+      await navigator.clipboard.writeText(url);
+      status.textContent='הקישור הועתק';
+      return;
+    }catch(error){
+      if(!(error instanceof DOMException))throw error;
+    }
+  }
+  const field=document.createElement('input');
+  field.readOnly=true;field.dir='ltr';field.value=url;field.setAttribute('aria-label','קישור להעתקה');
+  status.append('העתיקו את הקישור לשיתוף:',field);
+  field.focus();field.select();
+}
 function sourceButtons(q){
-  return q.refs.map(([j,a,b])=>`<div class="sourceLine">${openLink(interviews[j-1].link,`ריאיון ${pad(j)} · <bdi dir="ltr">${a}–${b}</bdi> ↗`)}</div>`).join('');
+  return q.refs.map(([j,a,b])=>`<div class="sourceLine">${openLink(interviews[j-1].link,`ריאיון ${pad(j)} · <bdi dir="ltr">${a}–${b}</bdi> ↗`)}
+    <a href="#voices/${j}" aria-label="פרטי ריאיון ${j}">פרטי הפרק</a></div>`).join('');
 }
 function showStory(q){
+  featured=q;
   const key=artKeys[q.num-1];
   el('storyArt').classList.toggle('wideart',['family','cutaway-crop-0-1200-2048-2048'].includes(key));
   el('storyArt').src=images[key];
   el('currentTitle').innerHTML=title(q.title);
   el('currentLine').textContent=`עונה ${q.s} · פרק ${q.j}`;
+  el('shareStoryStatus').replaceChildren();
+  const scene=gallery.findIndex(g=>g.stories?.includes(q.num));
+  const stop=data.connections.findIndex(t=>t.stories.includes(q.num));
+  el('storyConnections').innerHTML=linkRow('במסע',[stopLink(stop)])+
+    (scene>=0?linkRow('באיורים',[sceneLink(scene)]):'');
   el('refs').innerHTML=sourceButtons(q);
 }
-function chooseSeason(n){
+function chooseSeason(n,preview){
   season=n;
   document.querySelectorAll('[data-season]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.season)===n));
   const rows=episodes.filter(q=>q.s===n);
@@ -448,17 +619,21 @@ function chooseSeason(n){
   el('seasonTime').innerHTML=`${rows.length} סיפורים · <bdi dir="ltr">${data.times[n-1]}</bdi>`;
   el('tracks').innerHTML=rows.map(q=>`<li><button class="track" data-start="${q.num}">
     <span class="storyNo">${pad(q.j)}</span><span>${title(q.title)}</span><time dir="ltr">${q.dur}</time>${icon('play')}</button>
-    <a href="${esc(q.script)}" target="_blank" rel="noopener" aria-label="לקריאה: ${esc(q.title)}">לקריאה</a></li>`).join('');
-  showStory(episodes[selected].s===n?episodes[selected]:rows[0]);
+    <div class="trackLinks"><a href="${esc(q.script)}" target="_blank" rel="noopener" aria-label="לקריאה: ${esc(q.title)}">לקריאה</a>
+    <a href="#stories/${q.num}" aria-label="מאחורי הסיפור: ${esc(q.title)}">מאחורי הסיפור</a></div></li>`).join('');
+  showStory(preview||(episodes[selected].s===n&&!el('dock').hidden?episodes[selected]:rows[0]));
   playback();
 }
 function playback(){
   const live=!audio.paused && !audio.ended;
+  const playing=live&&selected+1===featured.num;
+  el('playDetail').innerHTML=icon(playing?'pause':'play')+(playing?'השהיה':'להאזנה');
   el('toggle').setAttribute('aria-label',live?'השהיה':'נגינה');
   el('toggle').innerHTML=icon(live?'pause':'play');
   document.querySelectorAll('.track').forEach(b=>{
     const row=+b.dataset.start===selected+1;
-    if(row)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+    b.closest('li').classList.toggle('previewed',+b.dataset.start===featured.num && location.hash===`#stories/${featured.num}`);
+    if(row&&!el('dock').hidden)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     b.querySelector('use').setAttribute('href',row&&live?'#pause':'#play');
     b.setAttribute('aria-label',`${row&&live?'השהיה':'נגינה'}: ${episodes[+b.dataset.start-1].title}`);
   });
@@ -481,32 +656,103 @@ function play(){
     else failed();
   });
 }
-function start(i){
-  if(i===selected && !el('dock').hidden){audio.paused?play():audio.pause();return}
+const positionKey='summerwind:story-position:v1';
+let bookmark=null,storageAvailable=true;
+function storedPosition(value){
+  if(!storageAvailable)return;
+  try{
+    if(value===undefined){
+      const raw=localStorage.getItem(positionKey);
+      if(!raw)return;
+      const p=JSON.parse(raw);
+      if(p && Number.isInteger(p.num) && episodes[p.num-1] && Number.isFinite(p.time) &&
+         p.time>0 && p.time<durationOf(episodes[p.num-1]))bookmark=p;
+      else localStorage.removeItem(positionKey);
+    }else if(value)localStorage.setItem(positionKey,JSON.stringify(value));
+    else localStorage.removeItem(positionKey);
+  }catch(error){
+    if(!(error instanceof DOMException || error instanceof SyntaxError))throw error;
+    storageAvailable=false;
+    el('storageNotice').textContent='לא ניתן לשמור את נקודת ההאזנה בדפדפן הזה. אפשר להמשיך להאזין כרגיל.';
+  }
+}
+function durationOf(q){
+  const [m,s]=q.dur.split(':').map(Number);
+  return m*60+s;
+}
+function showResume(){
+  el('resume').hidden=!bookmark||!el('dock').hidden;
+  if(bookmark)el('continueStory').innerHTML=`להמשיך מ־<bdi dir="ltr">${clock(bookmark.time)}</bdi> · ${title(episodes[bookmark.num-1].title)}`;
+}
+function savePosition(){
+  if(!audio.hasAttribute('src')||!Number.isFinite(audio.duration)||audio.seeking)return;
+  const time=Math.floor(audio.currentTime);
+  if(!time && !audio.ended && bookmark?.num!==selected+1)return;
+  const next=time>0 && !audio.ended && audio.duration-time>1 ? {num:selected+1,time}:null;
+  if(next?.num===bookmark?.num&&next?.time===bookmark?.time)return;
+  bookmark=next;storedPosition(next);
+}
+function start(i,at=0){
+  if(i===selected && !el('dock').hidden && !audio.error){audio.paused?play():audio.pause();return}
+  savePosition();
   selected=i;
   const q=episodes[i];
   if(season!==q.s)chooseSeason(q.s);
   showStory(q);
   el('playing').innerHTML=`<small>עונה ${q.s} · פרק ${q.j}</small><strong>${title(q.title)}</strong>`;
   el('dock').hidden=false;document.body.classList.add('listeningOn');
-  audio.src=q.file;seekDisplay();play();playback();
+  if(location.hash.startsWith('#stories/'))history.replaceState(null,'',`#stories/${q.num}`);
+  el('resume').hidden=true;
+  audio.src=q.file;
+  if(at)audio.currentTime=at;
+  seekDisplay();play();playback();
 }
+el('continueStory').onclick=()=>start(bookmark.num-1,bookmark.time);
+el('restartStory').onclick=()=>{const num=bookmark.num;bookmark=null;storedPosition(null);start(num-1)};
+el('shareStory').onclick=()=>shareItem(`stories/${featured.num}`,featured.title,el('shareStoryStatus'));
+el('playDetail').onclick=()=>start(featured.num-1);
+el('backToList').onclick=()=>visit(el('tracks').querySelector(`[data-start="${featured.num}"]`),el('seasons'));
 el('seasons').innerHTML=data.seasons.map((name,i)=>`<button data-season="${i+1}" aria-label="עונה ${i+1}: ${name}">עונה ${i+1}</button>`).join('');
-el('seasons').onclick=e=>{const b=e.target.closest('[data-season]');if(b)chooseSeason(+b.dataset.season)};
-el('tracks').onclick=e=>{const b=e.target.closest('[data-start]');if(b)start(+b.dataset.start-1)};
+el('seasons').onclick=e=>{
+  const b=e.target.closest('[data-season]');
+  if(!b)return;
+  if(location.hash.startsWith('#stories/'))history.replaceState(null,'','#stories');
+  chooseSeason(+b.dataset.season);
+};
+el('tracks').onclick=e=>{
+  const b=e.target.closest('[data-start]');
+  if(b)start(+b.dataset.start-1);
+  if(e.target.closest('a')?.hash===location.hash && location.hash.startsWith('#stories/'))focusStory();
+};
 el('toggle').onclick=()=>audio.paused?play():audio.pause();
 el('prev').onclick=()=>start(selected-1);
 el('nextStory').onclick=()=>start(selected+1);
 el('seek').oninput=e=>{audio.currentTime=Number(e.target.value)};
 el('stop').onclick=()=>{
-  audio.pause();audio.removeAttribute('src');audio.load();el('dock').hidden=true;
-  document.body.classList.remove('listeningOn');playback();
+  savePosition();audio.pause();audio.removeAttribute('src');audio.load();el('dock').hidden=true;
+  document.body.classList.remove('listeningOn');playback();showResume();
 };
 audio.onloadedmetadata=audio.ontimeupdate=seekDisplay;
+audio.addEventListener('timeupdate',savePosition);
+audio.addEventListener('pause',savePosition);
+window.addEventListener('pagehide',savePosition);
 audio.onplay=audio.onpause=playback;
 audio.onerror=()=>{if(audio.hasAttribute('src'))failed()};
-audio.onended=()=>{if(selected<episodes.length-1)start(selected+1);else playback()};
-el('gallery').innerHTML=gallery.map((g,j)=>`<button data-pic="${j}"><img loading="lazy" src="${g.file}" alt=""><h3>${esc(g.title)}</h3><span>${period(g.when)}</span></button>`).join('');
+audio.onended=()=>{savePosition();if(selected<episodes.length-1)start(selected+1);else playback()};
+el('gallery').innerHTML=gallery.map((g,j)=>`<h2><button data-pic="${j}"><img loading="lazy" src="${g.file}" alt=""><strong>${esc(g.title)}</strong><span>${period(g.when)}</span></button></h2>`).join('');
+// Percentage positions follow the painted dots on each map, not a geographic projection.
+const mapStops={
+  world:[
+    [93.2,86.7,'אוסטרליה','journey/2'],[93,62.9,'פפואה גינאה החדשה','journey/3'],
+    [72.9,65.1,'קוקוס־קילינג','journey/4'],[63.7,58.1,'צ׳גוס','stories/6'],
+    [54.9,66.3,'מדגסקר','journey/6'],[49.9,19.5,'ישראל','voices/16'],
+    [31.4,23.6,'האיים הקנריים','journey/7'],[14.5,40.9,'טובגו','stories/15']
+  ],
+  carib:[
+    [91.9,61.3,'טובגו','stories/15'],[67.7,54.8,'מקוראסאו להונדורס','stories/16'],
+    [18,22.5,'גוואנחה','stories/17'],[39.2,73.5,'סן בלאס','stories/22']
+  ]
+};
 function showPic(index){
   picture=index;
   const isMap=typeof index==='string';
@@ -515,9 +761,26 @@ function showPic(index){
   el('caption').textContent=isMap?g.where:`${g.where} · ${index+1} מתוך ${gallery.length}`;
   el('enlarged').src=g.file;el('enlarged').alt=g.title;
   el('savePic').href=g.file;el('savePic').textContent=isMap?'שמירת המפה':'שמירת האיור';
-  el('before').hidden=el('after').hidden=isMap;
+  el('before').hidden=el('after').hidden=el('sharePic').hidden=isMap;
+  el('sharePicStatus').replaceChildren();
+  viewer.classList.toggle('mapView',isMap);
+  el('mapPins').replaceChildren();
+  if(isMap){
+    el('mapPins').innerHTML=mapStops[index].map(([x,y,label,to],i)=>
+      `<a href="#${to}" aria-label="${label}" style="left:${x}%;top:${y}%">${i+1}</a>`).join('');
+    el('picLinks').innerHTML=mapStops[index].map(([x,y,label,to],i)=>`<a href="#${to}">${i+1} · ${label}</a>`).join('');
+  }else{
+    const stop=data.route.findIndex(r=>images[r[4]]===g.file);
+    el('picLinks').innerHTML=linkRow('לסיפור',(g.stories||[]).map(storyLink))+(stop>=0?linkRow('במסע',[stopLink(stop)]):'');
+    if(location.hash.startsWith('#album/'))history.replaceState(null,'',`#album/${index+1}`);
+  }
   if(!viewer.open)viewer.showModal();
+  viewer.scrollTop=0;
 }
+el('sharePic').onclick=()=>shareItem(`album/${picture+1}`,gallery[picture].title,el('sharePicStatus'));
+viewer.addEventListener('close',()=>{
+  if(!viewer.open&&location.hash.startsWith('#album/'))history.replaceState(null,'','#album');
+});
 el('before').onclick=()=>showPic((picture+gallery.length-1)%gallery.length);
 el('after').onclick=()=>showPic((picture+1)%gallery.length);
 viewer.onkeydown=e=>{
@@ -527,15 +790,31 @@ viewer.onkeydown=e=>{
 };
 function places(isBoat){
   el('years').setAttribute('aria-pressed',!isBoat);el('boats').setAttribute('aria-pressed',isBoat);
-  el('places').innerHTML=(isBoat?data.boats:data.route).map(r=>{
+  el('places').innerHTML=(isBoat?data.boats:data.route).map((r,i)=>{
     const [label,head,detail,m,key]=isBoat?['',r[1],r[2],r[3],r[0]]:r;
     const [n,pos]=m.split(' · ');
-    return `<div class="place"><img src="${images[key]}" loading="lazy" alt=""><div><span>${period(label)}</span><h3>${esc(head)}</h3><p>${esc(detail)}</p>
-    ${openLink(interviews[+n-1].link,`ריאיון ${n} · <bdi dir="ltr">${pos}</bdi> ↗`,'readlink')}</div></div>`;
+    const scene=sceneIndex(key);
+    const related=isBoat?gallery[scene]?.stories||[]:data.connections[i].stories;
+    const links=related.map(storyLink);
+    const artwork=scene<0?'':`<a href="#album/${scene+1}">לאיור</a>`;
+    const page=isBoat?'':`<a href="#books/${data.connections[i].page}">בספר</a>`;
+    return `<article class="place" tabindex="-1"><img src="${images[key]}" loading="lazy" alt=""><div><span>${period(label)}</span><h2>${esc(head)}</h2><p>${esc(detail)}</p>
+    <div class="placeLinks">${openLink(interviews[+n-1].link,`ריאיון ${n} · <bdi dir="ltr">${pos}</bdi> ↗`,'readlink')}${artwork}${page}</div>
+    ${links.length?`<details class="related"><summary>סיפורי ילדים קשורים · ${links.length}</summary>${links.join('')}</details>`:''}</div></article>`;
   }).join('');
 }
 el('years').onclick=()=>places(false);el('boats').onclick=()=>places(true);
-el('results').innerHTML=interviews.map((r,i)=>`<article><b>${pad(i+1)}</b><span>${esc(r.title)}</span>${openLink(r.link,'להאזנה ↗')}</article>`).join('');
+el('results').innerHTML=interviews.map((r,i)=>{
+  const group={0:'עונה ראשונה',15:'עונה שנייה',30:'השיחות עם בר ונטע ושיחת הסיכום'}[i];
+  const stories=episodes.filter(q=>q.refs.some(([j])=>j===i+1));
+  const related=stories.map(q=>storyLink(q.num)).join('');
+  const label=`${r.title} · ${r.topic}`;
+  return `${group?`<h2>${group}</h2>`:''}<article id="voice-${i+1}" tabindex="-1"><b>${pad(i+1)}</b>
+    <div class="voiceBody"><span>${esc(r.title)}</span><h3>${esc(r.topic)}</h3>
+    ${stories.length?`<details class="related"><summary>מהשיחה לסיפורי הילדים · ${stories.length}</summary>${related}</details>`:''}</div>
+    <div class="voiceAction"><a class="listenOriginal" href="${esc(r.link)}" target="_blank" rel="noopener noreferrer" aria-label="להאזנה: ${esc(label)}">להאזנה ↗</a>
+    <span>בדקה <bdi dir="ltr">${esc(r.cue)}</bdi></span></div></article>`;
+}).join('');
 function storyFiles(){
   return data.seasons.map((name,i)=>{
     const stories=episodes.filter(q=>q.s===i+1);
@@ -559,8 +838,115 @@ viewer.onclick=e=>{
   const r=viewer.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)viewer.close();
 };
-chooseSeason(1);places(false);
+storedPosition();showResume();
+chooseSeason(bookmark?episodes[bookmark.num-1].s:1,bookmark?episodes[bookmark.num-1]:null);places(false);
 window.addEventListener('hashchange',()=>showPage(true));
+
+const reader=el('reader'),stage=el('bookStage'),range=el('pageRange');
+const lastPage=book.pages.length;
+const wideScreen=matchMedia('(min-width: 880px) and (min-aspect-ratio: 5/4)');
+let pageNumber=1,spread=wideScreen.matches,zoom=false,readerFullscreen=false,touchOrigin;
+range.max=lastPage;
+
+// The cover, dedication and back cover stand alone in the printed book.
+function facing(n){return spread && n>2 && n<lastPage}
+function firstPage(n){return facing(n)&&n%2===0?n-1:n}
+function leaf(n){
+  const image=`<img src="reader/${pad(n)}.webp" alt="${esc(book.pages[n-1])}" width="1369" height="1369">`;
+  const links=book.cues.filter(c=>c.page===n).map(c=>{
+    const [left,top,width,height]=c.bounds;
+    return `<a aria-label="${esc(c.label)}" target="_blank" rel="noopener noreferrer" href="${esc(interviews[c.interview].link)}"
+      style="left:${left}%;top:${top}%;width:${width}%;height:${height}%"></a>`;
+  }).join('');
+  return `<div class="leaf" dir="rtl">${image}${links}</div>`;
+}
+function sizePages(){
+  const count=el('leaves').childElementCount;
+  if(!count)return;
+  const width=Math.min(stage.clientWidth/count,stage.clientHeight);
+  el('leaves').style.setProperty('--leaf',Math.round(zoom?width*1.85:width)+'px');
+}
+function turnPage(n){
+  if(n<1||n>lastPage)return;
+  pageNumber=n;
+  const first=firstPage(n),pair=facing(first);
+  const label=pair?`${first}–${first+1}`:`${first}`;
+  el('leaves').innerHTML=leaf(first)+(pair?leaf(first+1):'');
+  el('readerNotice').replaceChildren();
+  for(const img of el('leaves').querySelectorAll('img')){
+    img.onerror=()=>{
+      if(img.isConnected)el('readerNotice').innerHTML='לא ניתן להציג את העמוד. '+openLink(book.editions[0][0],'פתיחת הספר בקובץ PDF');
+    };
+  }
+  el('pageLabel').innerHTML=`<bdi dir="ltr">${label}</bdi> מתוך ${lastPage}`;
+  range.value=n;range.setAttribute('aria-valuetext',el('pageLabel').textContent);
+  el('pageBack').disabled=first===1;
+  el('pageNext').disabled=first===lastPage;
+  el('layoutReader').setAttribute('aria-pressed',spread);
+  sizePages();stage.scrollTop=0;stage.scrollLeft=0;
+  if(location.hash.startsWith('#books/'))history.replaceState(null,'',`#books/${n}`);
+}
+function stepPage(direction){
+  const first=firstPage(pageNumber);
+  turnPage(direction<0?firstPage(first-1):first+(facing(first)?2:1));
+}
+async function expandBook(){
+  try{
+    if(readerFullscreen)await document.exitFullscreen();
+    else if(document.fullscreenEnabled && !document.fullscreenElement){
+      await document.documentElement.requestFullscreen();
+      readerFullscreen=true;
+      if(!reader.open)await document.exitFullscreen();
+    }
+  }catch(error){
+    if(!(error instanceof TypeError||error instanceof DOMException))throw error;
+    el('readerNotice').textContent='הדפדפן לא אפשר מסך מלא. אפשר לדפדף גם בחלון הזה.';
+  }
+}
+function openReader(n){
+  zoom=false;el('zoomReader').setAttribute('aria-pressed','false');
+  el('expandReader').hidden=!document.fullscreenEnabled;
+  reader.showModal();turnPage(n);
+}
+el('readBook').onclick=()=>{openReader(1);expandBook()};
+el('expandReader').onclick=expandBook;
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement)readerFullscreen=false;
+  el('expandReader').textContent=document.fullscreenElement?'יציאה ממסך מלא':'מסך מלא';
+  sizePages();
+});
+el('exitReader').onclick=()=>reader.close();
+reader.addEventListener('close',()=>{
+  if(reader.open)return;
+  if(readerFullscreen&&document.fullscreenElement)expandBook();
+  el('leaves').replaceChildren();
+  if(location.hash.startsWith('#books/'))history.replaceState(null,'','#books');
+});
+el('layoutReader').onclick=()=>{spread=!spread;turnPage(pageNumber)};
+el('zoomReader').onclick=()=>{
+  zoom=!zoom;el('zoomReader').setAttribute('aria-pressed',zoom);
+  sizePages();stage.scrollTop=0;stage.scrollLeft=0;
+};
+el('pageBack').onclick=()=>stepPage(-1);
+el('pageNext').onclick=()=>stepPage(1);
+range.oninput=()=>turnPage(+range.value);
+reader.onkeydown=e=>{
+  if(e.target===range||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  if(e.key==='Home'||e.key==='End')turnPage(e.key==='Home'?1:lastPage);
+  else stepPage(e.key==='ArrowLeft'?1:-1);
+};
+stage.addEventListener('touchstart',e=>{
+  touchOrigin=!zoom&&e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(!touchOrigin||e.touches.length)return;
+  const end=e.changedTouches[0],dx=end.clientX-touchOrigin.clientX,dy=end.clientY-touchOrigin.clientY;
+  touchOrigin=null;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5)stepPage(dx>0?1:-1);
+},{passive:true});
+new ResizeObserver(sizePages).observe(stage);
 showPage(false);
 </script>
 </body></html>
